@@ -1,0 +1,99 @@
+[
+  {
+    "step": "01-black",
+    "command": [
+      "black",
+      "--check",
+      "--diff",
+      "src",
+      "tests",
+      "scripts",
+      "vulture_whitelist.py",
+      "tests_vulture_whitelist.py"
+    ],
+    "exit_code": 0,
+    "elapsed_seconds": 0.6624120000051335
+  },
+  {
+    "step": "02-flake8",
+    "command": [
+      "flake8",
+      "src",
+      "--extend-ignore=CCR001"
+    ],
+    "exit_code": 0,
+    "elapsed_seconds": 0.31812137499218807
+  },
+  {
+    "step": "03-cognitive-complexity",
+    "command": [
+      "flake8",
+      "src",
+      "--select=CCR001",
+      "--max-cognitive-complexity=7"
+    ],
+    "exit_code": 0,
+    "elapsed_seconds": 0.436450707988115
+  },
+  {
+    "step": "04-pyrefly",
+    "command": [
+      "pyrefly",
+      "check"
+    ],
+    "exit_code": 0,
+    "elapsed_seconds": 0.3197039579972625
+  },
+  {
+    "step": "05-vulture",
+    "command": [
+      "vulture",
+      "src",
+      "vulture_whitelist.py"
+    ],
+    "exit_code": 0,
+    "elapsed_seconds": 0.07503979199100286
+  },
+  {
+    "step": "06-bandit",
+    "command": [
+      "bandit",
+      "-r",
+      "src"
+    ],
+    "exit_code": 0,
+    "elapsed_seconds": 0.21005358299589716
+  },
+  {
+    "step": "07-pytest",
+    "command": [
+      "/private/tmp/qa_hw6_venv/bin/python",
+      "-m",
+      "pytest",
+      "-q"
+    ],
+    "exit_code": 0,
+    "elapsed_seconds": 6.67610479099676
+  },
+  {
+    "step": "08-vulture-tests",
+    "command": [
+      "vulture",
+      "src",
+      "tests",
+      "vulture_whitelist.py",
+      "tests_vulture_whitelist.py"
+    ],
+    "exit_code": 0,
+    "elapsed_seconds": 0.10227208299329504
+  },
+  {
+    "step": "09-bandit-tests",
+    "command": [
+      "/private/tmp/qa_hw6_venv/bin/python",
+      "scripts/check_test_findings.py"
+    ],
+    "exit_code": 0,
+    "elapsed_seconds": 0.28473754198057577
+  }
+]

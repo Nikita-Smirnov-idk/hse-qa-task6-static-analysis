@@ -6,7 +6,7 @@
 
 ## Запуск
 
-Нужны Python 3.12 и Java 21. Java должна быть доступна командой `java`. Для полного набора системных тестов нужен свободный порт 7000. На macOS его может занимать AirPlay Receiver.
+Нужны Python 3.12 и Java 21. Java должна быть доступна командой `java`. Системная фикстура сама выбирает свободный порт и ждёт готовности маршрутов исходного Java-сервера. Если задан SERVER_URL, используется указанный внешний сервер.
 
 ```bash
 python -m venv .venv
@@ -17,7 +17,7 @@ python scripts/run_checks.py
 
 В Windows окружение активируется командой `.venv\Scripts\activate`.
 
-Если порт занят, тесты без Java-сервера можно проверить отдельно:
+Тесты без Java-сервера можно проверить отдельно:
 
 ```bash
 python -m pytest -q --ignore=tests/ru/hse/client/TestServerClientSystem.py

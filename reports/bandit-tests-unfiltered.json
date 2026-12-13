@@ -1,30 +1,30 @@
 {
   "errors": [],
-  "generated_at": "2026-12-13T12:04:44Z",
+  "generated_at": "2026-12-13T12:22:20Z",
   "metrics": {
     "_totals": {
-      "CONFIDENCE.HIGH": 187,
+      "CONFIDENCE.HIGH": 186,
       "CONFIDENCE.LOW": 0,
       "CONFIDENCE.MEDIUM": 33,
       "CONFIDENCE.UNDEFINED": 0,
       "SEVERITY.HIGH": 0,
-      "SEVERITY.LOW": 220,
+      "SEVERITY.LOW": 219,
       "SEVERITY.MEDIUM": 0,
       "SEVERITY.UNDEFINED": 0,
-      "loc": 1552,
+      "loc": 1572,
       "nosec": 0,
       "skipped_tests": 0
     },
     "tests/ru/hse/client/TestServerClientSystem.py": {
-      "CONFIDENCE.HIGH": 11,
+      "CONFIDENCE.HIGH": 10,
       "CONFIDENCE.LOW": 0,
       "CONFIDENCE.MEDIUM": 0,
       "CONFIDENCE.UNDEFINED": 0,
       "SEVERITY.HIGH": 0,
-      "SEVERITY.LOW": 11,
+      "SEVERITY.LOW": 10,
       "SEVERITY.MEDIUM": 0,
       "SEVERITY.UNDEFINED": 0,
-      "loc": 72,
+      "loc": 92,
       "nosec": 0,
       "skipped_tests": 0
     },
@@ -96,9 +96,9 @@
   },
   "results": [
     {
-      "code": "4 import pytest\n5 from subprocess import Popen, PIPE\n6 from pathlib import Path\n",
+      "code": "6 from random import randint\n7 from subprocess import PIPE, STDOUT, Popen\n8 from tempfile import TemporaryDirectory\n",
       "col_offset": 0,
-      "end_col_offset": 34,
+      "end_col_offset": 42,
       "filename": "tests/ru/hse/client/TestServerClientSystem.py",
       "issue_confidence": "HIGH",
       "issue_cwe": {
@@ -107,45 +107,18 @@
       },
       "issue_severity": "LOW",
       "issue_text": "Consider possible security implications associated with the subprocess module.",
-      "line_number": 5,
+      "line_number": 7,
       "line_range": [
-        5
+        7
       ],
       "more_info": "https://bandit.readthedocs.io/en/1.9.2/blacklists/blacklist_imports.html#b404-import-subprocess",
       "test_id": "B404",
       "test_name": "blacklist"
     },
     {
-      "code": "34 \n35         process = Popen(\n36             [\"java\", \"-jar\", jar_path.name],\n37             cwd=str(server_dir),\n38             stdin=PIPE,\n39             stdout=PIPE,\n40             stderr=PIPE,\n41             text=True,\n42         )\n43 \n",
-      "col_offset": 18,
-      "end_col_offset": 9,
-      "filename": "tests/ru/hse/client/TestServerClientSystem.py",
-      "issue_confidence": "HIGH",
-      "issue_cwe": {
-        "id": 78,
-        "link": "https://cwe.mitre.org/data/definitions/78.html"
-      },
-      "issue_severity": "LOW",
-      "issue_text": "Starting a process with a partial executable path",
-      "line_number": 35,
-      "line_range": [
-        35,
-        36,
-        37,
-        38,
-        39,
-        40,
-        41,
-        42
-      ],
-      "more_info": "https://bandit.readthedocs.io/en/1.9.2/plugins/b607_start_process_with_partial_path.html",
-      "test_id": "B607",
-      "test_name": "start_process_with_partial_path"
-    },
-    {
-      "code": "34 \n35         process = Popen(\n36             [\"java\", \"-jar\", jar_path.name],\n37             cwd=str(server_dir),\n38             stdin=PIPE,\n39             stdout=PIPE,\n40             stderr=PIPE,\n41             text=True,\n42         )\n43 \n",
-      "col_offset": 18,
-      "end_col_offset": 9,
+      "code": "46             with log_path.open(\"w\", encoding=\"utf-8\") as output:\n47                 process = Popen(\n48                     [executable, \"-jar\", \"HomeTask04Java.jar\", str(port)],\n49                     cwd=str(server_dir),\n50                     stdin=PIPE,\n51                     stdout=output,\n52                     stderr=STDOUT,\n53                     text=True,\n54                 )\n55                 os.environ[\"SERVER_URL\"] = server_url\n",
+      "col_offset": 26,
+      "end_col_offset": 17,
       "filename": "tests/ru/hse/client/TestServerClientSystem.py",
       "issue_confidence": "HIGH",
       "issue_cwe": {
@@ -154,25 +127,25 @@
       },
       "issue_severity": "LOW",
       "issue_text": "subprocess call - check for execution of untrusted input.",
-      "line_number": 35,
+      "line_number": 47,
       "line_range": [
-        35,
-        36,
-        37,
-        38,
-        39,
-        40,
-        41,
-        42
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54
       ],
       "more_info": "https://bandit.readthedocs.io/en/1.9.2/plugins/b603_subprocess_without_shell_equals_true.html",
       "test_id": "B603",
       "test_name": "subprocess_without_shell_equals_true"
     },
     {
-      "code": "51                 process.stdin.flush()\n52         except Exception:\n53             pass\n54 \n",
-      "col_offset": 8,
-      "end_col_offset": 16,
+      "code": "67                             process.stdin.flush()\n68                     except Exception:\n69                         pass\n70                     try:\n",
+      "col_offset": 20,
+      "end_col_offset": 28,
       "filename": "tests/ru/hse/client/TestServerClientSystem.py",
       "issue_confidence": "HIGH",
       "issue_cwe": {
@@ -181,19 +154,19 @@
       },
       "issue_severity": "LOW",
       "issue_text": "Try, Except, Pass detected.",
-      "line_number": 52,
+      "line_number": 68,
       "line_range": [
-        52,
-        53
+        68,
+        69
       ],
       "more_info": "https://bandit.readthedocs.io/en/1.9.2/plugins/b110_try_except_pass.html",
       "test_id": "B110",
       "test_name": "try_except_pass"
     },
     {
-      "code": "63                     process.kill()\n64                 except Exception:\n65                     pass\n66 \n",
-      "col_offset": 16,
-      "end_col_offset": 24,
+      "code": "78                                 process.kill()\n79                             except Exception:\n80                                 pass\n81 \n",
+      "col_offset": 28,
+      "end_col_offset": 36,
       "filename": "tests/ru/hse/client/TestServerClientSystem.py",
       "issue_confidence": "HIGH",
       "issue_cwe": {
@@ -202,77 +175,17 @@
       },
       "issue_severity": "LOW",
       "issue_text": "Try, Except, Pass detected.",
-      "line_number": 64,
-      "line_range": [
-        64,
-        65
-      ],
-      "more_info": "https://bandit.readthedocs.io/en/1.9.2/plugins/b110_try_except_pass.html",
-      "test_id": "B110",
-      "test_name": "try_except_pass"
-    },
-    {
-      "code": "71         # arrange\n72         rand_value = randint(0, 2000)\n73         login = f\"loginRegisterCorrect_{rand_value}\"\n",
-      "col_offset": 21,
-      "end_col_offset": 37,
-      "filename": "tests/ru/hse/client/TestServerClientSystem.py",
-      "issue_confidence": "HIGH",
-      "issue_cwe": {
-        "id": 330,
-        "link": "https://cwe.mitre.org/data/definitions/330.html"
-      },
-      "issue_severity": "LOW",
-      "issue_text": "Standard pseudo-random generators are not suitable for security/cryptographic purposes.",
-      "line_number": 72,
-      "line_range": [
-        72
-      ],
-      "more_info": "https://bandit.readthedocs.io/en/1.9.2/blacklists/blacklist_calls.html#b311-random",
-      "test_id": "B311",
-      "test_name": "blacklist"
-    },
-    {
-      "code": "78         # assert\n79         assert account is not None\n80         assert account.active_session\n",
-      "col_offset": 8,
-      "end_col_offset": 34,
-      "filename": "tests/ru/hse/client/TestServerClientSystem.py",
-      "issue_confidence": "HIGH",
-      "issue_cwe": {
-        "id": 703,
-        "link": "https://cwe.mitre.org/data/definitions/703.html"
-      },
-      "issue_severity": "LOW",
-      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
       "line_number": 79,
       "line_range": [
-        79
-      ],
-      "more_info": "https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html",
-      "test_id": "B101",
-      "test_name": "assert_used"
-    },
-    {
-      "code": "79         assert account is not None\n80         assert account.active_session\n81 \n",
-      "col_offset": 8,
-      "end_col_offset": 37,
-      "filename": "tests/ru/hse/client/TestServerClientSystem.py",
-      "issue_confidence": "HIGH",
-      "issue_cwe": {
-        "id": 703,
-        "link": "https://cwe.mitre.org/data/definitions/703.html"
-      },
-      "issue_severity": "LOW",
-      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
-      "line_number": 80,
-      "line_range": [
+        79,
         80
       ],
-      "more_info": "https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html",
-      "test_id": "B101",
-      "test_name": "assert_used"
+      "more_info": "https://bandit.readthedocs.io/en/1.9.2/plugins/b110_try_except_pass.html",
+      "test_id": "B110",
+      "test_name": "try_except_pass"
     },
     {
-      "code": "85         # arrange\n86         rand_value = randint(0, 2000)\n87         login = f\"loginCorrectForRelogin_{rand_value}\"\n",
+      "code": "86         # arrange\n87         rand_value = randint(0, 2000)\n88         login = f\"loginRegisterCorrect_{rand_value}\"\n",
       "col_offset": 21,
       "end_col_offset": 37,
       "filename": "tests/ru/hse/client/TestServerClientSystem.py",
@@ -283,18 +196,38 @@
       },
       "issue_severity": "LOW",
       "issue_text": "Standard pseudo-random generators are not suitable for security/cryptographic purposes.",
-      "line_number": 86,
+      "line_number": 87,
       "line_range": [
-        86
+        87
       ],
       "more_info": "https://bandit.readthedocs.io/en/1.9.2/blacklists/blacklist_calls.html#b311-random",
       "test_id": "B311",
       "test_name": "blacklist"
     },
     {
-      "code": "94         # assert\n95         assert account is not None\n96         assert account.active_session\n",
+      "code": "93         # assert\n94         assert account is not None\n95         assert account.active_session\n",
       "col_offset": 8,
       "end_col_offset": 34,
+      "filename": "tests/ru/hse/client/TestServerClientSystem.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 94,
+      "line_range": [
+        94
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "94         assert account is not None\n95         assert account.active_session\n96 \n",
+      "col_offset": 8,
+      "end_col_offset": 37,
       "filename": "tests/ru/hse/client/TestServerClientSystem.py",
       "issue_confidence": "HIGH",
       "issue_cwe": {
@@ -312,7 +245,47 @@
       "test_name": "assert_used"
     },
     {
-      "code": "95         assert account is not None\n96         assert account.active_session\n97 \n",
+      "code": "100         # arrange\n101         rand_value = randint(0, 2000)\n102         login = f\"loginCorrectForRelogin_{rand_value}\"\n",
+      "col_offset": 21,
+      "end_col_offset": 37,
+      "filename": "tests/ru/hse/client/TestServerClientSystem.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 330,
+        "link": "https://cwe.mitre.org/data/definitions/330.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Standard pseudo-random generators are not suitable for security/cryptographic purposes.",
+      "line_number": 101,
+      "line_range": [
+        101
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.2/blacklists/blacklist_calls.html#b311-random",
+      "test_id": "B311",
+      "test_name": "blacklist"
+    },
+    {
+      "code": "109         # assert\n110         assert account is not None\n111         assert account.active_session\n",
+      "col_offset": 8,
+      "end_col_offset": 34,
+      "filename": "tests/ru/hse/client/TestServerClientSystem.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 110,
+      "line_range": [
+        110
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "110         assert account is not None\n111         assert account.active_session\n112 \n",
       "col_offset": 8,
       "end_col_offset": 37,
       "filename": "tests/ru/hse/client/TestServerClientSystem.py",
@@ -323,9 +296,9 @@
       },
       "issue_severity": "LOW",
       "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
-      "line_number": 96,
+      "line_number": 111,
       "line_range": [
-        96
+        111
       ],
       "more_info": "https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html",
       "test_id": "B101",

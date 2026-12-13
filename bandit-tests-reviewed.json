@@ -1,79 +1,72 @@
 {
   "findings": [
     {
-      "fingerprint": "81a3008fcff8c58de8e92ecc6160babe356a84f969eed7625737657045a586f8",
+      "fingerprint": "9a1e18f1eb595bb22b14b20854c55217d88d9aed26c9fb9c395eee38bbb09a40",
       "file": "tests/ru/hse/client/TestServerClientSystem.py",
-      "line": 5,
+      "line": 7,
       "rule": "B404",
       "reason": "subprocess нужен системной фикстуре для запуска Java-сервера из архива задания."
     },
     {
-      "fingerprint": "147b16b8dd7f67b7d6eea50341916e57d2cf8a0812a1e9d879710c6747e68484",
+      "fingerprint": "731bdc1d57899beed933b73f8f9c379eb3687b7ac8e27cd8686aabd592784f83",
       "file": "tests/ru/hse/client/TestServerClientSystem.py",
-      "line": 35,
-      "rule": "B607",
-      "reason": "Имя java разрешается через PATH, подготовленный actions/setup-java для Temurin 21. Это контролируемый тестовый запуск."
-    },
-    {
-      "fingerprint": "00dbfb4e75b1ce8f0bc3ccdfb384845f31dea5930ba6cdb0b1ca7762ade695ed",
-      "file": "tests/ru/hse/client/TestServerClientSystem.py",
-      "line": 35,
+      "line": 47,
       "rule": "B603",
       "reason": "Фикстура запускает фиксированный JAR списком аргументов без shell=True. Путь берётся из каталога проекта, а не из пользовательского запроса."
     },
     {
-      "fingerprint": "6672d354a0b30206f9fa5589607fb1d8985952136cd287d6a01b8ecae1e7726a",
+      "fingerprint": "e79ceb54ec19fe71911559c49a16d6e0dd99c3a82ef794164fb46e37a4f28755",
       "file": "tests/ru/hse/client/TestServerClientSystem.py",
-      "line": 52,
+      "line": 68,
       "rule": "B110",
       "reason": "Обработчик относится только к завершению локального Java-процесса в teardown. Ошибки запуска сервера и проверки результатов не подавляются."
     },
     {
-      "fingerprint": "bc0602b2affc434d92957ae6814fba4c9cd7ca895d9fab453f0e1ed70942154d",
-      "file": "tests/ru/hse/client/TestServerClientSystem.py",
-      "line": 64,
-      "rule": "B110",
-      "reason": "Обработчик относится только к завершению локального Java-процесса в teardown. Ошибки запуска сервера и проверки результатов не подавляются."
-    },
-    {
-      "fingerprint": "62de284a57ab73bc0bdf3381ce5bd9787e45b9be10af4e106a5725adeeeca64a",
-      "file": "tests/ru/hse/client/TestServerClientSystem.py",
-      "line": 72,
-      "rule": "B311",
-      "reason": "randint используется только для суффикса имени тестового аккаунта, без криптографического назначения."
-    },
-    {
-      "fingerprint": "d4bba5f781f63201d7dfecb844b0818ffb239cb7be21627d8b7520c7d0f2f7e0",
+      "fingerprint": "40b45ba5e4eee66fd07ad533087da635786bffb23f0f874203ac79a145b4a714",
       "file": "tests/ru/hse/client/TestServerClientSystem.py",
       "line": 79,
-      "rule": "B101",
-      "reason": "assert выражает проверку результата pytest. Этот код находится только в tests и не выполняет проверки доступа приложения."
+      "rule": "B110",
+      "reason": "Обработчик относится только к завершению локального Java-процесса в teardown. Ошибки запуска сервера и проверки результатов не подавляются."
     },
     {
-      "fingerprint": "2eee1e1b7c6fd9fc9e2972bb8e12df1877fbced8c9bc11fa2d86b4231ced2e02",
+      "fingerprint": "4a0618d7da801a7fa4da5d613b85db3c806c70365070afd808508ef4e12e320b",
       "file": "tests/ru/hse/client/TestServerClientSystem.py",
-      "line": 80,
-      "rule": "B101",
-      "reason": "assert выражает проверку результата pytest. Этот код находится только в tests и не выполняет проверки доступа приложения."
-    },
-    {
-      "fingerprint": "d5806843e2e6ddff07b5d1ebdd120518fe022114efee2652fde9587c19108cdf",
-      "file": "tests/ru/hse/client/TestServerClientSystem.py",
-      "line": 86,
+      "line": 87,
       "rule": "B311",
       "reason": "randint используется только для суффикса имени тестового аккаунта, без криптографического назначения."
     },
     {
-      "fingerprint": "f33dffed67da863aa0e6046daa6bae923489d1c8944d2f5e353a4d3c8d7fe90d",
+      "fingerprint": "d91612b6919393227fd6b98fe18d2d6496b172bc26d8885662f16b40285c409e",
+      "file": "tests/ru/hse/client/TestServerClientSystem.py",
+      "line": 94,
+      "rule": "B101",
+      "reason": "assert выражает проверку результата pytest. Этот код находится только в tests и не выполняет проверки доступа приложения."
+    },
+    {
+      "fingerprint": "4736738dc9379c7c4fd190c0c9f028be393d22b76b5483598132ea8c757fc7f2",
       "file": "tests/ru/hse/client/TestServerClientSystem.py",
       "line": 95,
       "rule": "B101",
       "reason": "assert выражает проверку результата pytest. Этот код находится только в tests и не выполняет проверки доступа приложения."
     },
     {
-      "fingerprint": "fec235b9fc07eba3858f9ad96c1ac30901f8843ca0fc75ab2a43402de4f88b74",
+      "fingerprint": "c55b11ac1394b4ed36496ff54a3f665b01e9a7977ad23a4392b9d8e1d69b0126",
       "file": "tests/ru/hse/client/TestServerClientSystem.py",
-      "line": 96,
+      "line": 101,
+      "rule": "B311",
+      "reason": "randint используется только для суффикса имени тестового аккаунта, без криптографического назначения."
+    },
+    {
+      "fingerprint": "f3853b9c7a69bfbde865aadc4f77a06039346a4c1acf74b13c8bcb4ae0a903c0",
+      "file": "tests/ru/hse/client/TestServerClientSystem.py",
+      "line": 110,
+      "rule": "B101",
+      "reason": "assert выражает проверку результата pytest. Этот код находится только в tests и не выполняет проверки доступа приложения."
+    },
+    {
+      "fingerprint": "4a3a93907c4aade61c3106d35edb66b02d3230eb1cf829bebe53a7ccef61e1f0",
+      "file": "tests/ru/hse/client/TestServerClientSystem.py",
+      "line": 111,
       "rule": "B101",
       "reason": "assert выражает проверку результата pytest. Этот код находится только в tests и не выполняет проверки доступа приложения."
     },
