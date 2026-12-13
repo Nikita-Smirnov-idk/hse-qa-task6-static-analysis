@@ -1,0 +1,21 @@
+--- original/src/ru/hse/client/AccountManager.py
++++ diagnostic/src/ru/hse/client/AccountManager.py
+@@ -94,7 +94,7 @@
+                         self.register_exception(OperationException(OperationResponse.INCORRECT_RESPONSE, response))
+             return None
+ 
+-def call_register(self, login: str, password: str) -> OperationResponse:
++    def call_register(self, login: str, password: str) -> OperationResponse:
+         assert self.server_auth_data is not None
+         response = self.server_auth_data.register(login, password)
+         if response.code == OperationResponse.SUCCEED:
+--- original/pyrefly.toml
++++ diagnostic/pyrefly.toml
+@@ -6,6 +6,6 @@
+ bad-index = true
+ bad-argument-type = true
+ bad-argument-count = true
+-bad-override-param-name = true
++bad-param-name-override = true
+ bad-return = true
+ missing-attribute = true

@@ -1,0 +1,1544 @@
+{
+  "findings": [
+    {
+      "fingerprint": "81a3008fcff8c58de8e92ecc6160babe356a84f969eed7625737657045a586f8",
+      "file": "tests/ru/hse/client/TestServerClientSystem.py",
+      "line": 5,
+      "rule": "B404",
+      "reason": "subprocess нужен системной фикстуре для запуска Java-сервера из архива задания."
+    },
+    {
+      "fingerprint": "147b16b8dd7f67b7d6eea50341916e57d2cf8a0812a1e9d879710c6747e68484",
+      "file": "tests/ru/hse/client/TestServerClientSystem.py",
+      "line": 35,
+      "rule": "B607",
+      "reason": "Имя java разрешается через PATH, подготовленный actions/setup-java для Temurin 21. Это контролируемый тестовый запуск."
+    },
+    {
+      "fingerprint": "00dbfb4e75b1ce8f0bc3ccdfb384845f31dea5930ba6cdb0b1ca7762ade695ed",
+      "file": "tests/ru/hse/client/TestServerClientSystem.py",
+      "line": 35,
+      "rule": "B603",
+      "reason": "Фикстура запускает фиксированный JAR списком аргументов без shell=True. Путь берётся из каталога проекта, а не из пользовательского запроса."
+    },
+    {
+      "fingerprint": "6672d354a0b30206f9fa5589607fb1d8985952136cd287d6a01b8ecae1e7726a",
+      "file": "tests/ru/hse/client/TestServerClientSystem.py",
+      "line": 52,
+      "rule": "B110",
+      "reason": "Обработчик относится только к завершению локального Java-процесса в teardown. Ошибки запуска сервера и проверки результатов не подавляются."
+    },
+    {
+      "fingerprint": "bc0602b2affc434d92957ae6814fba4c9cd7ca895d9fab453f0e1ed70942154d",
+      "file": "tests/ru/hse/client/TestServerClientSystem.py",
+      "line": 64,
+      "rule": "B110",
+      "reason": "Обработчик относится только к завершению локального Java-процесса в teardown. Ошибки запуска сервера и проверки результатов не подавляются."
+    },
+    {
+      "fingerprint": "62de284a57ab73bc0bdf3381ce5bd9787e45b9be10af4e106a5725adeeeca64a",
+      "file": "tests/ru/hse/client/TestServerClientSystem.py",
+      "line": 72,
+      "rule": "B311",
+      "reason": "randint используется только для суффикса имени тестового аккаунта, без криптографического назначения."
+    },
+    {
+      "fingerprint": "d4bba5f781f63201d7dfecb844b0818ffb239cb7be21627d8b7520c7d0f2f7e0",
+      "file": "tests/ru/hse/client/TestServerClientSystem.py",
+      "line": 79,
+      "rule": "B101",
+      "reason": "assert выражает проверку результата pytest. Этот код находится только в tests и не выполняет проверки доступа приложения."
+    },
+    {
+      "fingerprint": "2eee1e1b7c6fd9fc9e2972bb8e12df1877fbced8c9bc11fa2d86b4231ced2e02",
+      "file": "tests/ru/hse/client/TestServerClientSystem.py",
+      "line": 80,
+      "rule": "B101",
+      "reason": "assert выражает проверку результата pytest. Этот код находится только в tests и не выполняет проверки доступа приложения."
+    },
+    {
+      "fingerprint": "d5806843e2e6ddff07b5d1ebdd120518fe022114efee2652fde9587c19108cdf",
+      "file": "tests/ru/hse/client/TestServerClientSystem.py",
+      "line": 86,
+      "rule": "B311",
+      "reason": "randint используется только для суффикса имени тестового аккаунта, без криптографического назначения."
+    },
+    {
+      "fingerprint": "f33dffed67da863aa0e6046daa6bae923489d1c8944d2f5e353a4d3c8d7fe90d",
+      "file": "tests/ru/hse/client/TestServerClientSystem.py",
+      "line": 95,
+      "rule": "B101",
+      "reason": "assert выражает проверку результата pytest. Этот код находится только в tests и не выполняет проверки доступа приложения."
+    },
+    {
+      "fingerprint": "fec235b9fc07eba3858f9ad96c1ac30901f8843ca0fc75ab2a43402de4f88b74",
+      "file": "tests/ru/hse/client/TestServerClientSystem.py",
+      "line": 96,
+      "rule": "B101",
+      "reason": "assert выражает проверку результата pytest. Этот код находится только в tests и не выполняет проверки доступа приложения."
+    },
+    {
+      "fingerprint": "7d18c0001f0ca25fc376bd2f4ced7e748b76d05f96932a40b048233b8b9e9dc7",
+      "file": "tests/ru/hse/client/TestServerlessAccountManagerAuth.py",
+      "line": 20,
+      "rule": "B105",
+      "reason": "Литерал является фиктивным паролем тестового аккаунта. Он задаёт входные данные сценария и не является секретом внешней системы."
+    },
+    {
+      "fingerprint": "533b8e6f798586f3fdf992f73f454faf0a4a576187f8438aa60ae60e031ccbb6",
+      "file": "tests/ru/hse/client/TestServerlessAccountManagerAuth.py",
+      "line": 36,
+      "rule": "B101",
+      "reason": "assert выражает проверку результата pytest. Этот код находится только в tests и не выполняет проверки доступа приложения."
+    },
+    {
+      "fingerprint": "53c4f01b18b19faa0b1b66c37c2f2e1c58a1640048ecdaa4e211bb3e778df1e0",
+      "file": "tests/ru/hse/client/TestServerlessAccountManagerAuth.py",
+      "line": 37,
+      "rule": "B101",
+      "reason": "assert выражает проверку результата pytest. Этот код находится только в tests и не выполняет проверки доступа приложения."
+    },
+    {
+      "fingerprint": "c2aa4357854b19a192fdb632255128cb5206eb821e17772689beb34ab152ea24",
+      "file": "tests/ru/hse/client/TestServerlessAccountManagerAuth.py",
+      "line": 38,
+      "rule": "B101",
+      "reason": "assert выражает проверку результата pytest. Этот код находится только в tests и не выполняет проверки доступа приложения."
+    },
+    {
+      "fingerprint": "a5b4f793ade5319c28a8a76e48b56d2cb8f7ca03277f1a09bbe8d14906132407",
+      "file": "tests/ru/hse/client/TestServerlessAccountManagerAuth.py",
+      "line": 45,
+      "rule": "B105",
+      "reason": "Литерал является фиктивным паролем тестового аккаунта. Он задаёт входные данные сценария и не является секретом внешней системы."
+    },
+    {
+      "fingerprint": "9b35d70c4169b3086021f3a0efab6cb3ff40c6ba2dcaee5f8a78d7be59ebf4d4",
+      "file": "tests/ru/hse/client/TestServerlessAccountManagerAuth.py",
+      "line": 70,
+      "rule": "B101",
+      "reason": "assert выражает проверку результата pytest. Этот код находится только в tests и не выполняет проверки доступа приложения."
+    },
+    {
+      "fingerprint": "3c6f316502c4eb5ef3704bca3078eeab36bc494651c37afaa40a0e41d46e86ab",
+      "file": "tests/ru/hse/client/TestServerlessAccountManagerAuth.py",
+      "line": 73,
+      "rule": "B101",
+      "reason": "assert выражает проверку результата pytest. Этот код находится только в tests и не выполняет проверки доступа приложения."
+    },
+    {
+      "fingerprint": "7ac084d126cb4b4cbd361475fabff1070d6c500ee5e9ccbf10cb37b9a236b1d5",
+      "file": "tests/ru/hse/client/TestServerlessAccountManagerAuth.py",
+      "line": 79,
+      "rule": "B101",
+      "reason": "assert выражает проверку результата pytest. Этот код находится только в tests и не выполняет проверки доступа приложения."
+    },
+    {
+      "fingerprint": "954ba7e479eec33027c953d18ca08bb8844715956cec780692b0f5272a8c1c3d",
+      "file": "tests/ru/hse/client/TestServerlessAccountManagerAuth.py",
+      "line": 82,
+      "rule": "B101",
+      "reason": "assert выражает проверку результата pytest. Этот код находится только в tests и не выполняет проверки доступа приложения."
+    },
+    {
+      "fingerprint": "f6552329e1001d25b8620ea8a24e8a2d6f95c8e979f7b9791b9bb0744a24b502",
+      "file": "tests/ru/hse/client/TestServerlessAccountManagerAuth.py",
+      "line": 93,
+      "rule": "B105",
+      "reason": "Литерал является фиктивным паролем тестового аккаунта. Он задаёт входные данные сценария и не является секретом внешней системы."
+    },
+    {
+      "fingerprint": "d5d75d27c5a5d682db841f18c45ba26894af3dd898b72379f99db3e2a22574e0",
+      "file": "tests/ru/hse/client/TestServerlessAccountManagerAuth.py",
+      "line": 110,
+      "rule": "B101",
+      "reason": "assert выражает проверку результата pytest. Этот код находится только в tests и не выполняет проверки доступа приложения."
+    },
+    {
+      "fingerprint": "183eb8378cd09e2450213666e9b1e7346350578f6cabb37f194f3abce60541c0",
+      "file": "tests/ru/hse/client/TestServerlessAccountManagerAuth.py",
+      "line": 113,
+      "rule": "B101",
+      "reason": "assert выражает проверку результата pytest. Этот код находится только в tests и не выполняет проверки доступа приложения."
+    },
+    {
+      "fingerprint": "0c0bdb2197ac8a25bc3bd9f6fd881b719749fbc1580033544b546637f9a3faf3",
+      "file": "tests/ru/hse/client/TestServerlessAccountManagerAuth.py",
+      "line": 114,
+      "rule": "B101",
+      "reason": "assert выражает проверку результата pytest. Этот код находится только в tests и не выполняет проверки доступа приложения."
+    },
+    {
+      "fingerprint": "0745576149d816f92e7ed7a8753e62af0a2e4b385c4a9cace1eaf8b1da0c30d1",
+      "file": "tests/ru/hse/client/TestServerlessAccountManagerAuth.py",
+      "line": 117,
+      "rule": "B101",
+      "reason": "assert выражает проверку результата pytest. Этот код находится только в tests и не выполняет проверки доступа приложения."
+    },
+    {
+      "fingerprint": "88a877a79d2234f9a2e166d5df34990a96afb4f8429d4fd956c1e64059835b52",
+      "file": "tests/ru/hse/client/TestServerlessAccountManagerAuth.py",
+      "line": 120,
+      "rule": "B101",
+      "reason": "assert выражает проверку результата pytest. Этот код находится только в tests и не выполняет проверки доступа приложения."
+    },
+    {
+      "fingerprint": "d9d31e8510604be910e986a93a079eef3aa44571aa8e6892b703ebc87ea9db50",
+      "file": "tests/ru/hse/client/TestServerlessAccountManagerAuth.py",
+      "line": 127,
+      "rule": "B105",
+      "reason": "Литерал является фиктивным паролем тестового аккаунта. Он задаёт входные данные сценария и не является секретом внешней системы."
+    },
+    {
+      "fingerprint": "d989fec24aceced90e1dfb20c5f5c47104ef7e94cf731a8517bb1f38eb4f16c2",
+      "file": "tests/ru/hse/client/TestServerlessAccountManagerAuth.py",
+      "line": 148,
+      "rule": "B101",
+      "reason": "assert выражает проверку результата pytest. Этот код находится только в tests и не выполняет проверки доступа приложения."
+    },
+    {
+      "fingerprint": "39966d421182ca485407b1a7b59019429d20b773a70fa05981de1e51af7e721f",
+      "file": "tests/ru/hse/client/TestServerlessAccountManagerAuth.py",
+      "line": 151,
+      "rule": "B101",
+      "reason": "assert выражает проверку результата pytest. Этот код находится только в tests и не выполняет проверки доступа приложения."
+    },
+    {
+      "fingerprint": "26940ef0720744dcb7c445623fc8520bd143498ee159fa54e21044b591032401",
+      "file": "tests/ru/hse/client/TestServerlessAccountManagerAuth.py",
+      "line": 154,
+      "rule": "B101",
+      "reason": "assert выражает проверку результата pytest. Этот код находится только в tests и не выполняет проверки доступа приложения."
+    },
+    {
+      "fingerprint": "f878304531c9ef3c393f1be794bab4b6e169166376f20fa020f28d8fafd57511",
+      "file": "tests/ru/hse/client/TestServerlessAccountManagerAuth.py",
+      "line": 157,
+      "rule": "B101",
+      "reason": "assert выражает проверку результата pytest. Этот код находится только в tests и не выполняет проверки доступа приложения."
+    },
+    {
+      "fingerprint": "f2646087329a7e06c34c8fdffee5e3371fdb9003e4ba6215a77cf9067ebfede4",
+      "file": "tests/ru/hse/client/TestServerlessAccountManagerAuth.py",
+      "line": 160,
+      "rule": "B101",
+      "reason": "assert выражает проверку результата pytest. Этот код находится только в tests и не выполняет проверки доступа приложения."
+    },
+    {
+      "fingerprint": "88041fecd2a1b142f8cd1c51836651d54b3453e31220d9d4bcb5e2f1f103fa26",
+      "file": "tests/ru/hse/client/TestServerlessAccountManagerAuth.py",
+      "line": 168,
+      "rule": "B105",
+      "reason": "Литерал является фиктивным паролем тестового аккаунта. Он задаёт входные данные сценария и не является секретом внешней системы."
+    },
+    {
+      "fingerprint": "4d3a51c2b584c2b5d36a133a27573924ab2536874a20fe696af883f8625d76a1",
+      "file": "tests/ru/hse/client/TestServerlessAccountManagerAuth.py",
+      "line": 188,
+      "rule": "B101",
+      "reason": "assert выражает проверку результата pytest. Этот код находится только в tests и не выполняет проверки доступа приложения."
+    },
+    {
+      "fingerprint": "5f11bd913e6fa4a35a1fddcb5c50c2b6d2c24e62895a0ee80b5c73caa2a55ede",
+      "file": "tests/ru/hse/client/TestServerlessAccountManagerAuth.py",
+      "line": 191,
+      "rule": "B101",
+      "reason": "assert выражает проверку результата pytest. Этот код находится только в tests и не выполняет проверки доступа приложения."
+    },
+    {
+      "fingerprint": "56f23763d7494e0f7864c1ef1b62ef540587079ee20a751ab36a055b88bd2d09",
+      "file": "tests/ru/hse/client/TestServerlessAccountManagerAuth.py",
+      "line": 198,
+      "rule": "B105",
+      "reason": "Литерал является фиктивным паролем тестового аккаунта. Он задаёт входные данные сценария и не является секретом внешней системы."
+    },
+    {
+      "fingerprint": "5bffefca61ebed69ddf01baef98758d3a7b1647757bb3285551ed88feda2918e",
+      "file": "tests/ru/hse/client/TestServerlessAccountManagerAuth.py",
+      "line": 219,
+      "rule": "B101",
+      "reason": "assert выражает проверку результата pytest. Этот код находится только в tests и не выполняет проверки доступа приложения."
+    },
+    {
+      "fingerprint": "c45a29af1066fb705f435df3132f1e4f992f4e360a866cc6364b5d8ffca656dd",
+      "file": "tests/ru/hse/client/TestServerlessAccountManagerAuth.py",
+      "line": 222,
+      "rule": "B101",
+      "reason": "assert выражает проверку результата pytest. Этот код находится только в tests и не выполняет проверки доступа приложения."
+    },
+    {
+      "fingerprint": "9f4de92001ca19bf7254c4ada0db103cc9d154d4970c2703cd277a0daac281b8",
+      "file": "tests/ru/hse/client/TestServerlessAccountManagerAuth.py",
+      "line": 225,
+      "rule": "B101",
+      "reason": "assert выражает проверку результата pytest. Этот код находится только в tests и не выполняет проверки доступа приложения."
+    },
+    {
+      "fingerprint": "c9a8c585d747a38f62ffb52b188dcd6212f67a2c05c3e1a31ea8092f1d0f2903",
+      "file": "tests/ru/hse/client/TestServerlessAccountManagerAuth.py",
+      "line": 228,
+      "rule": "B101",
+      "reason": "assert выражает проверку результата pytest. Этот код находится только в tests и не выполняет проверки доступа приложения."
+    },
+    {
+      "fingerprint": "48a72a2f35263c719a8e5f35de78745e823d483840ff97e2ac2075795c1d5c3f",
+      "file": "tests/ru/hse/client/TestServerlessAccountManagerAuth.py",
+      "line": 231,
+      "rule": "B101",
+      "reason": "assert выражает проверку результата pytest. Этот код находится только в tests и не выполняет проверки доступа приложения."
+    },
+    {
+      "fingerprint": "4f15931a6d11e6f42c788b091fa7bc5c2db47695cb8468f947af807adfc584af",
+      "file": "tests/ru/hse/client/TestServerlessAccountManagerAuth.py",
+      "line": 238,
+      "rule": "B105",
+      "reason": "Литерал является фиктивным паролем тестового аккаунта. Он задаёт входные данные сценария и не является секретом внешней системы."
+    },
+    {
+      "fingerprint": "b790ae5c5058b2ae91c4eb28fd764906fc32cb392e90d48ce133d47d2debdc90",
+      "file": "tests/ru/hse/client/TestServerlessAccountManagerAuth.py",
+      "line": 260,
+      "rule": "B101",
+      "reason": "assert выражает проверку результата pytest. Этот код находится только в tests и не выполняет проверки доступа приложения."
+    },
+    {
+      "fingerprint": "19ec4fd41e65240eac5b4cc4e92125ab8daf273919cca8b9139b85a75241b4cf",
+      "file": "tests/ru/hse/client/TestServerlessAccountManagerAuth.py",
+      "line": 263,
+      "rule": "B101",
+      "reason": "assert выражает проверку результата pytest. Этот код находится только в tests и не выполняет проверки доступа приложения."
+    },
+    {
+      "fingerprint": "5d039f6ad3d0818ded76b4dbae0860dd3ec9b00bf964ab39c2fea7be07ef6623",
+      "file": "tests/ru/hse/client/TestServerlessAccountManagerAuth.py",
+      "line": 266,
+      "rule": "B101",
+      "reason": "assert выражает проверку результата pytest. Этот код находится только в tests и не выполняет проверки доступа приложения."
+    },
+    {
+      "fingerprint": "339c4321492eb6c3a7ae2ae58229f4f1bd2f4b669b77bcf8acb66a11db18bd8b",
+      "file": "tests/ru/hse/client/TestServerlessAccountManagerAuth.py",
+      "line": 269,
+      "rule": "B101",
+      "reason": "assert выражает проверку результата pytest. Этот код находится только в tests и не выполняет проверки доступа приложения."
+    },
+    {
+      "fingerprint": "734eae011b1e0a8539a0d51cb0ddca8e14a6d36a4b30fe5e27f7b8784708d0ca",
+      "file": "tests/ru/hse/client/TestServerlessAccountManagerAuth.py",
+      "line": 272,
+      "rule": "B101",
+      "reason": "assert выражает проверку результата pytest. Этот код находится только в tests и не выполняет проверки доступа приложения."
+    },
+    {
+      "fingerprint": "200ebd14bc95bf1e72fab81c4d9cea05687b74e54fb9edd6280ddd7f7023773b",
+      "file": "tests/ru/hse/client/TestServerlessAccountManagerAuth.py",
+      "line": 285,
+      "rule": "B101",
+      "reason": "assert выражает проверку результата pytest. Этот код находится только в tests и не выполняет проверки доступа приложения."
+    },
+    {
+      "fingerprint": "a8b7dd195602816c63b108153ffc161769918cbde2bc8a49ef10063b81f4139f",
+      "file": "tests/ru/hse/client/TestServerlessAccountManagerAuth.py",
+      "line": 288,
+      "rule": "B101",
+      "reason": "assert выражает проверку результата pytest. Этот код находится только в tests и не выполняет проверки доступа приложения."
+    },
+    {
+      "fingerprint": "d140e3b8050ed41cfa7577f230e7392cc30d11f6fa3c7dc8edb5075a91a2aab9",
+      "file": "tests/ru/hse/client/TestServerlessAccountManagerAuth.py",
+      "line": 291,
+      "rule": "B101",
+      "reason": "assert выражает проверку результата pytest. Этот код находится только в tests и не выполняет проверки доступа приложения."
+    },
+    {
+      "fingerprint": "8678570ce04828b708b78c3d8d7661d5499e0cae14e63c90c46bb7a634d38bf3",
+      "file": "tests/ru/hse/client/TestServerlessAccountManagerAuth.py",
+      "line": 294,
+      "rule": "B101",
+      "reason": "assert выражает проверку результата pytest. Этот код находится только в tests и не выполняет проверки доступа приложения."
+    },
+    {
+      "fingerprint": "8d252a53e38220e85798ea532939ee1aed508116d32d1962352a51ca5f0dd2a5",
+      "file": "tests/ru/hse/client/TestServerlessAccountManagerAuth.py",
+      "line": 305,
+      "rule": "B101",
+      "reason": "assert выражает проверку результата pytest. Этот код находится только в tests и не выполняет проверки доступа приложения."
+    },
+    {
+      "fingerprint": "51f0506461a590dc3d8b351c3f678011f2ea49a2a052398f975b026317637492",
+      "file": "tests/ru/hse/client/TestServerlessAccountManagerAuth.py",
+      "line": 308,
+      "rule": "B101",
+      "reason": "assert выражает проверку результата pytest. Этот код находится только в tests и не выполняет проверки доступа приложения."
+    },
+    {
+      "fingerprint": "70be48bdecdaaebd29dc7c333074e47519a6e8bd76a8530dcf46f421b2ea20ea",
+      "file": "tests/ru/hse/client/TestServerlessAccountManagerAuth.py",
+      "line": 311,
+      "rule": "B101",
+      "reason": "assert выражает проверку результата pytest. Этот код находится только в tests и не выполняет проверки доступа приложения."
+    },
+    {
+      "fingerprint": "cb85f24f8b78e036fe1c05aa39295ff65222531ba9fb6811b3b703145393921e",
+      "file": "tests/ru/hse/client/TestServerlessAccountManagerAuth.py",
+      "line": 314,
+      "rule": "B101",
+      "reason": "assert выражает проверку результата pytest. Этот код находится только в tests и не выполняет проверки доступа приложения."
+    },
+    {
+      "fingerprint": "c1d568cf5be22c932ecce1e4b0ced05de82056badc29bd1f42626b528ff23292",
+      "file": "tests/ru/hse/client/TestServerlessAccountManagerAuth.py",
+      "line": 325,
+      "rule": "B101",
+      "reason": "assert выражает проверку результата pytest. Этот код находится только в tests и не выполняет проверки доступа приложения."
+    },
+    {
+      "fingerprint": "18abae0ae0cb61bc868e26e06dc59710f13dc2a2d3fcc87bf6dc4edc28ad0baa",
+      "file": "tests/ru/hse/client/TestServerlessAccountManagerAuth.py",
+      "line": 328,
+      "rule": "B101",
+      "reason": "assert выражает проверку результата pytest. Этот код находится только в tests и не выполняет проверки доступа приложения."
+    },
+    {
+      "fingerprint": "c63e411cb04c1ca53a854317e70d4a7ad9d6d5fb6c50381a59ba299f82eb7b11",
+      "file": "tests/ru/hse/client/TestServerlessAccountManagerAuth.py",
+      "line": 331,
+      "rule": "B101",
+      "reason": "assert выражает проверку результата pytest. Этот код находится только в tests и не выполняет проверки доступа приложения."
+    },
+    {
+      "fingerprint": "38cce31e41117826ec52f890745e1e5e583b713d46a54262e1e382dfe07bd40b",
+      "file": "tests/ru/hse/client/TestServerlessAccountManagerAuth.py",
+      "line": 334,
+      "rule": "B101",
+      "reason": "assert выражает проверку результата pytest. Этот код находится только в tests и не выполняет проверки доступа приложения."
+    },
+    {
+      "fingerprint": "6505175ed8be903d3048d5b6981724173ad7d828a3096780db401d04d8747817",
+      "file": "tests/ru/hse/client/TestServerlessAccountManagerAuth.py",
+      "line": 351,
+      "rule": "B101",
+      "reason": "assert выражает проверку результата pytest. Этот код находится только в tests и не выполняет проверки доступа приложения."
+    },
+    {
+      "fingerprint": "56ad72fef5c766d2ce71c82a5cff7daee4d06bfe62451475691afb56bb68f446",
+      "file": "tests/ru/hse/client/TestServerlessAccountManagerAuth.py",
+      "line": 354,
+      "rule": "B101",
+      "reason": "assert выражает проверку результата pytest. Этот код находится только в tests и не выполняет проверки доступа приложения."
+    },
+    {
+      "fingerprint": "9fadd7470415533349981bd37a2c8a3f68c3e7c67687d0795cdaf06d4d0b616d",
+      "file": "tests/ru/hse/client/TestServerlessAccountManagerAuth.py",
+      "line": 357,
+      "rule": "B101",
+      "reason": "assert выражает проверку результата pytest. Этот код находится только в tests и не выполняет проверки доступа приложения."
+    },
+    {
+      "fingerprint": "d03898f7a607d466a6ae1112aa6a0fcd7cbc714e34f0518ade5fe9119853a125",
+      "file": "tests/ru/hse/client/TestServerlessAccountManagerAuth.py",
+      "line": 360,
+      "rule": "B101",
+      "reason": "assert выражает проверку результата pytest. Этот код находится только в tests и не выполняет проверки доступа приложения."
+    },
+    {
+      "fingerprint": "5afdbb3f6512b2ffac7b4f1862ab3baf82fbd096030a98d28d89a05c5cd145c4",
+      "file": "tests/ru/hse/client/TestServerlessAccountManagerAuth.py",
+      "line": 363,
+      "rule": "B101",
+      "reason": "assert выражает проверку результата pytest. Этот код находится только в tests и не выполняет проверки доступа приложения."
+    },
+    {
+      "fingerprint": "5ebe8f12fdfcdfb5bfd7bb277da845ec95f44bb80e7b2aa403eaaba304259956",
+      "file": "tests/ru/hse/client/TestServerlessAccountManagerAuth.py",
+      "line": 377,
+      "rule": "B101",
+      "reason": "assert выражает проверку результата pytest. Этот код находится только в tests и не выполняет проверки доступа приложения."
+    },
+    {
+      "fingerprint": "64a906bbbabf0fbebf5d986919a87ef2f696c9d74a8f10399a767aa7425710dc",
+      "file": "tests/ru/hse/client/TestServerlessAccountManagerAuth.py",
+      "line": 380,
+      "rule": "B101",
+      "reason": "assert выражает проверку результата pytest. Этот код находится только в tests и не выполняет проверки доступа приложения."
+    },
+    {
+      "fingerprint": "bdb560c07b10ff317efc10ba6d91958c8bd3c354e0117e839a067f881d995474",
+      "file": "tests/ru/hse/client/TestServerlessAccountManagerAuth.py",
+      "line": 383,
+      "rule": "B101",
+      "reason": "assert выражает проверку результата pytest. Этот код находится только в tests и не выполняет проверки доступа приложения."
+    },
+    {
+      "fingerprint": "a6f23ea89c9ae0c15927ebc19e80d909f6e6fb5e385a98cb3e2c50f3509c3213",
+      "file": "tests/ru/hse/client/TestServerlessAccountManagerAuth.py",
+      "line": 386,
+      "rule": "B101",
+      "reason": "assert выражает проверку результата pytest. Этот код находится только в tests и не выполняет проверки доступа приложения."
+    },
+    {
+      "fingerprint": "f31931a61c0c61ceeda5e17e57df454a0572c3effffd525d652b42b93bf5af0e",
+      "file": "tests/ru/hse/client/TestServerlessAccountManagerAuth.py",
+      "line": 389,
+      "rule": "B101",
+      "reason": "assert выражает проверку результата pytest. Этот код находится только в tests и не выполняет проверки доступа приложения."
+    },
+    {
+      "fingerprint": "e319ae1d72a04350c6d3c6b885a44ee121a92754baacf33e859b6b3df9c29ac4",
+      "file": "tests/ru/hse/client/TestServerlessAccountManagerAuth.py",
+      "line": 403,
+      "rule": "B101",
+      "reason": "assert выражает проверку результата pytest. Этот код находится только в tests и не выполняет проверки доступа приложения."
+    },
+    {
+      "fingerprint": "140c6acba417c1945832c29a701d3d8e64d7e1e83534b7296242777d94898609",
+      "file": "tests/ru/hse/client/TestServerlessAccountManagerAuth.py",
+      "line": 406,
+      "rule": "B101",
+      "reason": "assert выражает проверку результата pytest. Этот код находится только в tests и не выполняет проверки доступа приложения."
+    },
+    {
+      "fingerprint": "074c22d4addb8f2179e33a012d03dbaa42943a65f9cf5339862bd769b5f0cfad",
+      "file": "tests/ru/hse/client/TestServerlessAccountManagerAuth.py",
+      "line": 409,
+      "rule": "B101",
+      "reason": "assert выражает проверку результата pytest. Этот код находится только в tests и не выполняет проверки доступа приложения."
+    },
+    {
+      "fingerprint": "e8b4010e54f7f7f193a793e2027687988c1de6ea658459184896f78ff0bcabf5",
+      "file": "tests/ru/hse/client/TestServerlessAccountManagerAuth.py",
+      "line": 412,
+      "rule": "B101",
+      "reason": "assert выражает проверку результата pytest. Этот код находится только в tests и не выполняет проверки доступа приложения."
+    },
+    {
+      "fingerprint": "db1e705b8d071112ae490cf0453981da6028fbcc13f160163ae97804522c263c",
+      "file": "tests/ru/hse/client/TestServerlessAccountManagerAuth.py",
+      "line": 415,
+      "rule": "B101",
+      "reason": "assert выражает проверку результата pytest. Этот код находится только в tests и не выполняет проверки доступа приложения."
+    },
+    {
+      "fingerprint": "c280bf22868b4f9bf2131b08647ce7341c59954bcf7f63ff67547c0e88138b41",
+      "file": "tests/ru/hse/client/TestServerlessAccountManagerAuth.py",
+      "line": 422,
+      "rule": "B105",
+      "reason": "Литерал является фиктивным паролем тестового аккаунта. Он задаёт входные данные сценария и не является секретом внешней системы."
+    },
+    {
+      "fingerprint": "5d3f9b59c61c573cce7a46a1696db4c877880c01104c9178436901da4cd1665a",
+      "file": "tests/ru/hse/client/TestServerlessAccountManagerAuth.py",
+      "line": 447,
+      "rule": "B101",
+      "reason": "assert выражает проверку результата pytest. Этот код находится только в tests и не выполняет проверки доступа приложения."
+    },
+    {
+      "fingerprint": "a46cc95da446543f170dfb4d9ae7ddc46eda3b7ed231ece70f30031826a8897e",
+      "file": "tests/ru/hse/client/TestServerlessAccountManagerAuth.py",
+      "line": 450,
+      "rule": "B101",
+      "reason": "assert выражает проверку результата pytest. Этот код находится только в tests и не выполняет проверки доступа приложения."
+    },
+    {
+      "fingerprint": "fb9bda84268d6e4c9406d9299f3f78583a6087835b39fe15fa8c855f4928c0c6",
+      "file": "tests/ru/hse/client/TestServerlessAccountManagerAuth.py",
+      "line": 453,
+      "rule": "B101",
+      "reason": "assert выражает проверку результата pytest. Этот код находится только в tests и не выполняет проверки доступа приложения."
+    },
+    {
+      "fingerprint": "2d59a75c33fd6f8fd317904dcba41abb23d8b15ada07d3fad1217537f099803c",
+      "file": "tests/ru/hse/client/TestServerlessAccountManagerAuth.py",
+      "line": 456,
+      "rule": "B101",
+      "reason": "assert выражает проверку результата pytest. Этот код находится только в tests и не выполняет проверки доступа приложения."
+    },
+    {
+      "fingerprint": "fddaa2c469b4d2e1452c2f26028b22464829f011e5880bc8e6add78062fadfe7",
+      "file": "tests/ru/hse/client/TestServerlessAccountManagerAuth.py",
+      "line": 459,
+      "rule": "B101",
+      "reason": "assert выражает проверку результата pytest. Этот код находится только в tests и не выполняет проверки доступа приложения."
+    },
+    {
+      "fingerprint": "ff75eb82d86800c30a723479b3840863c24648f4ff0ef78825372487e4b0167e",
+      "file": "tests/ru/hse/client/TestServerlessAccountModuleData.py",
+      "line": 27,
+      "rule": "B101",
+      "reason": "assert выражает проверку результата pytest. Этот код находится только в tests и не выполняет проверки доступа приложения."
+    },
+    {
+      "fingerprint": "3e270608edb115d6f1944da9fa1b3618199d1508eef160a4fd0731eb87fe028f",
+      "file": "tests/ru/hse/client/TestServerlessAccountModuleData.py",
+      "line": 30,
+      "rule": "B101",
+      "reason": "assert выражает проверку результата pytest. Этот код находится только в tests и не выполняет проверки доступа приложения."
+    },
+    {
+      "fingerprint": "0b544adbbae2a8b0eebbf79107ea6d9aba415d947ef7202c056f9c8cb7110608",
+      "file": "tests/ru/hse/client/TestServerlessAccountModuleData.py",
+      "line": 33,
+      "rule": "B101",
+      "reason": "assert выражает проверку результата pytest. Этот код находится только в tests и не выполняет проверки доступа приложения."
+    },
+    {
+      "fingerprint": "ec6fb05bd9b11216f1b1b3329b246641fd28d25473978289fbe30dd95513fdd5",
+      "file": "tests/ru/hse/client/TestServerlessAccountModuleData.py",
+      "line": 57,
+      "rule": "B101",
+      "reason": "assert выражает проверку результата pytest. Этот код находится только в tests и не выполняет проверки доступа приложения."
+    },
+    {
+      "fingerprint": "95540b6e1108944c34467a238f69d0626a4a780c2c3121be70d8c5af17da7968",
+      "file": "tests/ru/hse/client/TestServerlessAccountModuleData.py",
+      "line": 58,
+      "rule": "B101",
+      "reason": "assert выражает проверку результата pytest. Этот код находится только в tests и не выполняет проверки доступа приложения."
+    },
+    {
+      "fingerprint": "5620565f7f5c27d6a3e66b84d5e34d515216746c0e92dcf0c7be31165116a12e",
+      "file": "tests/ru/hse/client/TestServerlessAccountModuleData.py",
+      "line": 61,
+      "rule": "B101",
+      "reason": "assert выражает проверку результата pytest. Этот код находится только в tests и не выполняет проверки доступа приложения."
+    },
+    {
+      "fingerprint": "3c9cd13fac23cf87402b8c79f49e7133dc0fbfa7e0f224338ff86f2d06c7bf5b",
+      "file": "tests/ru/hse/client/TestServerlessAccountModuleData.py",
+      "line": 64,
+      "rule": "B101",
+      "reason": "assert выражает проверку результата pytest. Этот код находится только в tests и не выполняет проверки доступа приложения."
+    },
+    {
+      "fingerprint": "0d9d00e853ecc0161fe0929727aa94888f11637213e1e854a8116ee3d7c0bdd1",
+      "file": "tests/ru/hse/client/TestServerlessAccountModuleData.py",
+      "line": 67,
+      "rule": "B101",
+      "reason": "assert выражает проверку результата pytest. Этот код находится только в tests и не выполняет проверки доступа приложения."
+    },
+    {
+      "fingerprint": "44898a54f3fc58ab6ca73180298abdb9c2a9e7129c610cda6db2f46a70513835",
+      "file": "tests/ru/hse/client/TestServerlessAccountModuleData.py",
+      "line": 99,
+      "rule": "B101",
+      "reason": "assert выражает проверку результата pytest. Этот код находится только в tests и не выполняет проверки доступа приложения."
+    },
+    {
+      "fingerprint": "0c70d2d1a0fb768212314426e2fe1dd79b266d102bd33eebe66eda7d089f2314",
+      "file": "tests/ru/hse/client/TestServerlessAccountModuleData.py",
+      "line": 102,
+      "rule": "B101",
+      "reason": "assert выражает проверку результата pytest. Этот код находится только в tests и не выполняет проверки доступа приложения."
+    },
+    {
+      "fingerprint": "91116d4ced045dd99216a0ab9e354cf8fe7dcb9982b7554cba9e850e7ce9956f",
+      "file": "tests/ru/hse/client/TestServerlessAccountModuleData.py",
+      "line": 105,
+      "rule": "B101",
+      "reason": "assert выражает проверку результата pytest. Этот код находится только в tests и не выполняет проверки доступа приложения."
+    },
+    {
+      "fingerprint": "dfb4cf670cc4fba63dd959f723d43fcce248270d9f2c1a5fa6400f90d9e294ca",
+      "file": "tests/ru/hse/client/TestServerlessAccountModuleData.py",
+      "line": 121,
+      "rule": "B101",
+      "reason": "assert выражает проверку результата pytest. Этот код находится только в tests и не выполняет проверки доступа приложения."
+    },
+    {
+      "fingerprint": "db75489bc5b39c379e7558c353291284a8e1eac20bcf72ff2221a318d8ffc975",
+      "file": "tests/ru/hse/client/TestServerlessAccountModuleData.py",
+      "line": 124,
+      "rule": "B101",
+      "reason": "assert выражает проверку результата pytest. Этот код находится только в tests и не выполняет проверки доступа приложения."
+    },
+    {
+      "fingerprint": "f58895c045aab15157c99de4feef8492aab111ff438ebeeb9ad5bd3ac2dfbb8c",
+      "file": "tests/ru/hse/client/TestServerlessAccountModuleData.py",
+      "line": 127,
+      "rule": "B101",
+      "reason": "assert выражает проверку результата pytest. Этот код находится только в tests и не выполняет проверки доступа приложения."
+    },
+    {
+      "fingerprint": "1f26ad6f1ee33b7ce0facbd4be82e78f763f157ac2669056915b0bfb084f46b0",
+      "file": "tests/ru/hse/client/TestServerlessAccountModuleData.py",
+      "line": 152,
+      "rule": "B101",
+      "reason": "assert выражает проверку результата pytest. Этот код находится только в tests и не выполняет проверки доступа приложения."
+    },
+    {
+      "fingerprint": "9a1f8a9f507fd6b4c3f00b2477c2d0c72bd9694749cdc7c81f1cf739bd8744c8",
+      "file": "tests/ru/hse/client/TestServerlessAccountModuleData.py",
+      "line": 153,
+      "rule": "B101",
+      "reason": "assert выражает проверку результата pytest. Этот код находится только в tests и не выполняет проверки доступа приложения."
+    },
+    {
+      "fingerprint": "5c8296f12d8345c048f15292ac853e520ceb5cdc401e1f4fad054029c6687e2c",
+      "file": "tests/ru/hse/client/TestServerlessAccountModuleData.py",
+      "line": 156,
+      "rule": "B101",
+      "reason": "assert выражает проверку результата pytest. Этот код находится только в tests и не выполняет проверки доступа приложения."
+    },
+    {
+      "fingerprint": "c20cfbb8613c737508419d5560a7a5a692acaa72977dad87ea559297607e4764",
+      "file": "tests/ru/hse/client/TestServerlessAccountModuleData.py",
+      "line": 188,
+      "rule": "B101",
+      "reason": "assert выражает проверку результата pytest. Этот код находится только в tests и не выполняет проверки доступа приложения."
+    },
+    {
+      "fingerprint": "5f959b879380aea495daf09e81988326208a3942e3b7f69919cc0c40c171f43f",
+      "file": "tests/ru/hse/client/TestServerlessAccountModuleData.py",
+      "line": 189,
+      "rule": "B101",
+      "reason": "assert выражает проверку результата pytest. Этот код находится только в tests и не выполняет проверки доступа приложения."
+    },
+    {
+      "fingerprint": "fefd6759de99785f8d9a9dc855ded867a07ab523454879d8ee1879b1630c7795",
+      "file": "tests/ru/hse/client/TestServerlessAccountModuleData.py",
+      "line": 192,
+      "rule": "B101",
+      "reason": "assert выражает проверку результата pytest. Этот код находится только в tests и не выполняет проверки доступа приложения."
+    },
+    {
+      "fingerprint": "34ad5d9568189ffe6b95ce11bf6b4b797b9b569af3b8595a9d0b077c1bd4b1a1",
+      "file": "tests/ru/hse/client/TestServerlessAccountModuleData.py",
+      "line": 195,
+      "rule": "B101",
+      "reason": "assert выражает проверку результата pytest. Этот код находится только в tests и не выполняет проверки доступа приложения."
+    },
+    {
+      "fingerprint": "6c8b127a46f845cc7f53248d77428885e4fbc00f7c2e33ead141ad1d3d5e841a",
+      "file": "tests/ru/hse/client/TestServerlessAccountModuleData.py",
+      "line": 198,
+      "rule": "B101",
+      "reason": "assert выражает проверку результата pytest. Этот код находится только в tests и не выполняет проверки доступа приложения."
+    },
+    {
+      "fingerprint": "f76cd18b6666797a5d79b9a2c7069dfb16a8aaa1e0cce634f18d88fcb7319751",
+      "file": "tests/ru/hse/client/TestServerlessAccountModuleData.py",
+      "line": 229,
+      "rule": "B101",
+      "reason": "assert выражает проверку результата pytest. Этот код находится только в tests и не выполняет проверки доступа приложения."
+    },
+    {
+      "fingerprint": "86868d4e7935f8422457735e58e17eaf21dada7919f68b62961cc3248fc68ce4",
+      "file": "tests/ru/hse/client/TestServerlessAccountModuleData.py",
+      "line": 232,
+      "rule": "B101",
+      "reason": "assert выражает проверку результата pytest. Этот код находится только в tests и не выполняет проверки доступа приложения."
+    },
+    {
+      "fingerprint": "d5cd361d0f34ea1db643c4dcc926599c087825980443d9791c47ac8da8fea9f8",
+      "file": "tests/ru/hse/client/TestServerlessAccountModuleData.py",
+      "line": 235,
+      "rule": "B101",
+      "reason": "assert выражает проверку результата pytest. Этот код находится только в tests и не выполняет проверки доступа приложения."
+    },
+    {
+      "fingerprint": "e9f45c7ca875b0c31c7bb0387dc4a37386bfbc859976ffe0fb2c433538953f0a",
+      "file": "tests/ru/hse/client/TestServerlessAccountModuleData.py",
+      "line": 250,
+      "rule": "B101",
+      "reason": "assert выражает проверку результата pytest. Этот код находится только в tests и не выполняет проверки доступа приложения."
+    },
+    {
+      "fingerprint": "460eb870144e228e69f96472ed0701cc64b338f9c451c9eddce594393166a0b4",
+      "file": "tests/ru/hse/client/TestServerlessAccountModuleData.py",
+      "line": 253,
+      "rule": "B101",
+      "reason": "assert выражает проверку результата pytest. Этот код находится только в tests и не выполняет проверки доступа приложения."
+    },
+    {
+      "fingerprint": "afa21cd8b36b5b0ebafa98b3cb39c8534968470b6ddfebe88518c75f9fbdd8f4",
+      "file": "tests/ru/hse/client/TestServerlessAccountModuleData.py",
+      "line": 256,
+      "rule": "B101",
+      "reason": "assert выражает проверку результата pytest. Этот код находится только в tests и не выполняет проверки доступа приложения."
+    },
+    {
+      "fingerprint": "7911683d533734c478bb2ec897c0d9c594e8a9d7eca100da5e9d2f8f870fc0d2",
+      "file": "tests/ru/hse/client/TestServerlessAccountModuleData.py",
+      "line": 279,
+      "rule": "B101",
+      "reason": "assert выражает проверку результата pytest. Этот код находится только в tests и не выполняет проверки доступа приложения."
+    },
+    {
+      "fingerprint": "0c70b9ee666d8ca47aa3d661d8d96ef9ed315f2218158ec1a657db5b81174783",
+      "file": "tests/ru/hse/client/TestServerlessAccountModuleData.py",
+      "line": 280,
+      "rule": "B101",
+      "reason": "assert выражает проверку результата pytest. Этот код находится только в tests и не выполняет проверки доступа приложения."
+    },
+    {
+      "fingerprint": "7a8bfbfb365eef4216c735a91122e23a0cdfddef8fd33ba95a531f8d8b169094",
+      "file": "tests/ru/hse/client/TestServerlessAccountModuleData.py",
+      "line": 283,
+      "rule": "B101",
+      "reason": "assert выражает проверку результата pytest. Этот код находится только в tests и не выполняет проверки доступа приложения."
+    },
+    {
+      "fingerprint": "ec44b6c109e447233e4d755ebd7051f22d0e70ea0fcbfdb9875c5057c2e6da4d",
+      "file": "tests/ru/hse/client/TestServerlessAccountModuleData.py",
+      "line": 286,
+      "rule": "B101",
+      "reason": "assert выражает проверку результата pytest. Этот код находится только в tests и не выполняет проверки доступа приложения."
+    },
+    {
+      "fingerprint": "0a4a23216cd9eae85b6cc51164ecadca5be14ed61b5ebdd0b00b536ad196e502",
+      "file": "tests/ru/hse/client/TestServerlessAccountModuleData.py",
+      "line": 289,
+      "rule": "B101",
+      "reason": "assert выражает проверку результата pytest. Этот код находится только в tests и не выполняет проверки доступа приложения."
+    },
+    {
+      "fingerprint": "3fd254327bdb92c3bfca57a6d90eb2f62c79ada8fcf2725b5721b5b49166f61c",
+      "file": "tests/ru/hse/client/TestServerlessAccountModuleData.py",
+      "line": 321,
+      "rule": "B101",
+      "reason": "assert выражает проверку результата pytest. Этот код находится только в tests и не выполняет проверки доступа приложения."
+    },
+    {
+      "fingerprint": "e02051cec8f8648b6fc609aaeb34000f0db2abc2aef21483a143a88b3083028a",
+      "file": "tests/ru/hse/client/TestServerlessAccountModuleData.py",
+      "line": 324,
+      "rule": "B101",
+      "reason": "assert выражает проверку результата pytest. Этот код находится только в tests и не выполняет проверки доступа приложения."
+    },
+    {
+      "fingerprint": "bfef4be08c6e9436b0797717b4cda13918fc8ea13dd737250f0a8bedfe33291b",
+      "file": "tests/ru/hse/client/TestServerlessAccountModuleData.py",
+      "line": 327,
+      "rule": "B101",
+      "reason": "assert выражает проверку результата pytest. Этот код находится только в tests и не выполняет проверки доступа приложения."
+    },
+    {
+      "fingerprint": "d86c2426a03b6fcabbe73865dd6ab18b98c03b44a1bbea5d08508c10d0a8da81",
+      "file": "tests/ru/hse/client/TestServerlessAccountModuleData.py",
+      "line": 339,
+      "rule": "B101",
+      "reason": "assert выражает проверку результата pytest. Этот код находится только в tests и не выполняет проверки доступа приложения."
+    },
+    {
+      "fingerprint": "d7ec561a19dd40e472882ff722d176002db7c5bc7e627edcc787f8195044d55f",
+      "file": "tests/ru/hse/client/TestServerlessClientIntegrationAuth.py",
+      "line": 21,
+      "rule": "B105",
+      "reason": "Литерал является фиктивным паролем тестового аккаунта. Он задаёт входные данные сценария и не является секретом внешней системы."
+    },
+    {
+      "fingerprint": "44fd57fd250dd092164c3ebb0906f4e03b35be5e7aa49587883084fd70e5cb9c",
+      "file": "tests/ru/hse/client/TestServerlessClientIntegrationAuth.py",
+      "line": 37,
+      "rule": "B101",
+      "reason": "assert выражает проверку результата pytest. Этот код находится только в tests и не выполняет проверки доступа приложения."
+    },
+    {
+      "fingerprint": "2d3419b3520de9bbfe355c74d015ea90229c33b72bddff0cbaceaf8dbe65dabd",
+      "file": "tests/ru/hse/client/TestServerlessClientIntegrationAuth.py",
+      "line": 38,
+      "rule": "B101",
+      "reason": "assert выражает проверку результата pytest. Этот код находится только в tests и не выполняет проверки доступа приложения."
+    },
+    {
+      "fingerprint": "01f02ef07ffc28b1a1e439c6a5a42ca09585c36b7dd87b230cd4abb3911ddd16",
+      "file": "tests/ru/hse/client/TestServerlessClientIntegrationAuth.py",
+      "line": 53,
+      "rule": "B105",
+      "reason": "Литерал является фиктивным паролем тестового аккаунта. Он задаёт входные данные сценария и не является секретом внешней системы."
+    },
+    {
+      "fingerprint": "3b29ee7f0a6d2164b1f0e89930d0f915ad9764a2cdd9f3efd61be4cda579b249",
+      "file": "tests/ru/hse/client/TestServerlessClientIntegrationAuth.py",
+      "line": 72,
+      "rule": "B101",
+      "reason": "assert выражает проверку результата pytest. Этот код находится только в tests и не выполняет проверки доступа приложения."
+    },
+    {
+      "fingerprint": "16bdc4f40c7925c9b2ba6857fc460b2a4e0a5d7c687a0e8ca8e548bc61033128",
+      "file": "tests/ru/hse/client/TestServerlessClientIntegrationAuth.py",
+      "line": 79,
+      "rule": "B105",
+      "reason": "Литерал является фиктивным паролем тестового аккаунта. Он задаёт входные данные сценария и не является секретом внешней системы."
+    },
+    {
+      "fingerprint": "ce807983c77e8cc7cad2bde8eb4b5d4d6972b559a3a88f29ee948796a6c63e8a",
+      "file": "tests/ru/hse/client/TestServerlessClientIntegrationAuth.py",
+      "line": 103,
+      "rule": "B101",
+      "reason": "assert выражает проверку результата pytest. Этот код находится только в tests и не выполняет проверки доступа приложения."
+    },
+    {
+      "fingerprint": "ee20857e88142e469f665fa8217ae1b1fab471199c16fe6eaa3c5f57ae337122",
+      "file": "tests/ru/hse/client/TestServerlessClientIntegrationAuth.py",
+      "line": 110,
+      "rule": "B105",
+      "reason": "Литерал является фиктивным паролем тестового аккаунта. Он задаёт входные данные сценария и не является секретом внешней системы."
+    },
+    {
+      "fingerprint": "e47feba0a042e7ec5c8da6dbe0274f6931998f851c49eaa38fc395b4499e88a7",
+      "file": "tests/ru/hse/client/TestServerlessClientIntegrationAuth.py",
+      "line": 134,
+      "rule": "B101",
+      "reason": "assert выражает проверку результата pytest. Этот код находится только в tests и не выполняет проверки доступа приложения."
+    },
+    {
+      "fingerprint": "93c52400a7709a361525a77faf6114c116ef61f01178e358bf17e097a2de5b24",
+      "file": "tests/ru/hse/client/TestServerlessClientIntegrationAuth.py",
+      "line": 142,
+      "rule": "B105",
+      "reason": "Литерал является фиктивным паролем тестового аккаунта. Он задаёт входные данные сценария и не является секретом внешней системы."
+    },
+    {
+      "fingerprint": "fb8cb6c17c4e9743daec9ce5c2e80ba8a4334657e94d5d0c980eb4f01e996ffa",
+      "file": "tests/ru/hse/client/TestServerlessClientIntegrationAuth.py",
+      "line": 165,
+      "rule": "B101",
+      "reason": "assert выражает проверку результата pytest. Этот код находится только в tests и не выполняет проверки доступа приложения."
+    },
+    {
+      "fingerprint": "4b89ebdae05ed0f4fcc0707fa43bb9e9331666a8fc3e8c9d5919e10c7f340bc2",
+      "file": "tests/ru/hse/client/TestServerlessClientIntegrationAuth.py",
+      "line": 168,
+      "rule": "B101",
+      "reason": "assert выражает проверку результата pytest. Этот код находится только в tests и не выполняет проверки доступа приложения."
+    },
+    {
+      "fingerprint": "305e552459aeec7d01783c6fed78564e5e2e834cd3a76fa5627d1c6436697b34",
+      "file": "tests/ru/hse/client/TestServerlessClientIntegrationAuth.py",
+      "line": 171,
+      "rule": "B101",
+      "reason": "assert выражает проверку результата pytest. Этот код находится только в tests и не выполняет проверки доступа приложения."
+    },
+    {
+      "fingerprint": "641275955f27d9590fd2f08fb6070f78adc506a2e78369fcc63b144db804d02f",
+      "file": "tests/ru/hse/client/TestServerlessClientIntegrationAuth.py",
+      "line": 178,
+      "rule": "B105",
+      "reason": "Литерал является фиктивным паролем тестового аккаунта. Он задаёт входные данные сценария и не является секретом внешней системы."
+    },
+    {
+      "fingerprint": "8e3dad3290bd3ec0d08f6eb321416a325a4f0abcd3325038dee058c086a99807",
+      "file": "tests/ru/hse/client/TestServerlessClientIntegrationAuth.py",
+      "line": 192,
+      "rule": "B101",
+      "reason": "assert выражает проверку результата pytest. Этот код находится только в tests и не выполняет проверки доступа приложения."
+    },
+    {
+      "fingerprint": "d2b7b75b9e0c3277fbdb4f30f56e21a2f9cfa0a4432915169c62a43183b1f88f",
+      "file": "tests/ru/hse/client/TestServerlessClientIntegrationAuth.py",
+      "line": 195,
+      "rule": "B101",
+      "reason": "assert выражает проверку результата pytest. Этот код находится только в tests и не выполняет проверки доступа приложения."
+    },
+    {
+      "fingerprint": "69ae1aeabd7141fcc4e11d183c27ea86671b30261a8b8450983fb5ebf47da927",
+      "file": "tests/ru/hse/client/TestServerlessClientIntegrationAuth.py",
+      "line": 196,
+      "rule": "B101",
+      "reason": "assert выражает проверку результата pytest. Этот код находится только в tests и не выполняет проверки доступа приложения."
+    },
+    {
+      "fingerprint": "37b15a021610ce3eb47173d98cfc309eca8e12c5c733d503cce245c462705b9c",
+      "file": "tests/ru/hse/client/TestServerlessClientIntegrationAuth.py",
+      "line": 203,
+      "rule": "B105",
+      "reason": "Литерал является фиктивным паролем тестового аккаунта. Он задаёт входные данные сценария и не является секретом внешней системы."
+    },
+    {
+      "fingerprint": "8fe00cf3572d6c984163f4fc3a3d96f8a23a3dcd0c601a5b00b5891e934b841e",
+      "file": "tests/ru/hse/client/TestServerlessClientIntegrationAuth.py",
+      "line": 223,
+      "rule": "B101",
+      "reason": "assert выражает проверку результата pytest. Этот код находится только в tests и не выполняет проверки доступа приложения."
+    },
+    {
+      "fingerprint": "ac49d8468d52a6993991b5b1027ee83e5e7f778b8489cf340fcb9b4936d2d5ef",
+      "file": "tests/ru/hse/client/TestServerlessClientIntegrationAuth.py",
+      "line": 235,
+      "rule": "B105",
+      "reason": "Литерал является фиктивным паролем тестового аккаунта. Он задаёт входные данные сценария и не является секретом внешней системы."
+    },
+    {
+      "fingerprint": "570ce1704d1fec5ff1f2542112c791350e4991dbb832e640f45a355b50a78951",
+      "file": "tests/ru/hse/client/TestServerlessClientIntegrationAuth.py",
+      "line": 257,
+      "rule": "B101",
+      "reason": "assert выражает проверку результата pytest. Этот код находится только в tests и не выполняет проверки доступа приложения."
+    },
+    {
+      "fingerprint": "6373ba948df77995dde22564059fad70adbcabb6b4b69c95e566c2d1b436c8ec",
+      "file": "tests/ru/hse/client/TestServerlessClientIntegrationAuth.py",
+      "line": 260,
+      "rule": "B101",
+      "reason": "assert выражает проверку результата pytest. Этот код находится только в tests и не выполняет проверки доступа приложения."
+    },
+    {
+      "fingerprint": "8b9434c3f1469fe1708faa32713e7a71f186af3476d8db5e2cb2f3b26a1ad6e4",
+      "file": "tests/ru/hse/client/TestServerlessClientIntegrationAuth.py",
+      "line": 267,
+      "rule": "B105",
+      "reason": "Литерал является фиктивным паролем тестового аккаунта. Он задаёт входные данные сценария и не является секретом внешней системы."
+    },
+    {
+      "fingerprint": "017de3837beb04465714f95dddf03070b2accc5e52a6522911624808546db391",
+      "file": "tests/ru/hse/client/TestServerlessClientIntegrationAuth.py",
+      "line": 292,
+      "rule": "B101",
+      "reason": "assert выражает проверку результата pytest. Этот код находится только в tests и не выполняет проверки доступа приложения."
+    },
+    {
+      "fingerprint": "e43aaa399a909b6f01b3b7280b6b4d5ddd79e15d7ff022ce978e6540da8f02bc",
+      "file": "tests/ru/hse/client/TestServerlessClientIntegrationAuth.py",
+      "line": 295,
+      "rule": "B101",
+      "reason": "assert выражает проверку результата pytest. Этот код находится только в tests и не выполняет проверки доступа приложения."
+    },
+    {
+      "fingerprint": "534a39b0ea07a84d3a9f45c1954035256d54320ff5dc92806e223b31adc32939",
+      "file": "tests/ru/hse/client/TestServerlessClientIntegrationAuth.py",
+      "line": 296,
+      "rule": "B101",
+      "reason": "assert выражает проверку результата pytest. Этот код находится только в tests и не выполняет проверки доступа приложения."
+    },
+    {
+      "fingerprint": "b77ce760e88970c6764c45ada2191ff94033436dfe23d7d79493e74ba6c35f62",
+      "file": "tests/ru/hse/client/TestServerlessClientIntegrationData.py",
+      "line": 20,
+      "rule": "B105",
+      "reason": "Литерал является фиктивным паролем тестового аккаунта. Он задаёт входные данные сценария и не является секретом внешней системы."
+    },
+    {
+      "fingerprint": "10f560edb4b9f0ea3016bab3ffe3d7117ce8e1f5a99b31c0670dd171e4af8552",
+      "file": "tests/ru/hse/client/TestServerlessClientIntegrationData.py",
+      "line": 43,
+      "rule": "B101",
+      "reason": "assert выражает проверку результата pytest. Этот код находится только в tests и не выполняет проверки доступа приложения."
+    },
+    {
+      "fingerprint": "67ad306fe17f81c27401ae31e50a4a0ffa26198d3e9e57c567a5ed7abe444026",
+      "file": "tests/ru/hse/client/TestServerlessClientIntegrationData.py",
+      "line": 48,
+      "rule": "B105",
+      "reason": "Литерал является фиктивным паролем тестового аккаунта. Он задаёт входные данные сценария и не является секретом внешней системы."
+    },
+    {
+      "fingerprint": "0c78bc929bbacbd7e930b643b4bcee31cb72e4d03376bf7974a88a21198c0a04",
+      "file": "tests/ru/hse/client/TestServerlessClientIntegrationData.py",
+      "line": 79,
+      "rule": "B101",
+      "reason": "assert выражает проверку результата pytest. Этот код находится только в tests и не выполняет проверки доступа приложения."
+    },
+    {
+      "fingerprint": "ccd8e7680e475dff9bf1adc2c92c04595f4b0f37e7dbaa3efd3f50cf3923b252",
+      "file": "tests/ru/hse/client/TestServerlessClientIntegrationData.py",
+      "line": 82,
+      "rule": "B101",
+      "reason": "assert выражает проверку результата pytest. Этот код находится только в tests и не выполняет проверки доступа приложения."
+    },
+    {
+      "fingerprint": "5c3d796e7817490cfac53c02b3aed1f9c0dc23ee8c98488bc4bace1fea33ae19",
+      "file": "tests/ru/hse/client/TestServerlessClientIntegrationData.py",
+      "line": 97,
+      "rule": "B105",
+      "reason": "Литерал является фиктивным паролем тестового аккаунта. Он задаёт входные данные сценария и не является секретом внешней системы."
+    },
+    {
+      "fingerprint": "bce436be40f890d9575b658dfd174f0b9b318c4dd975a5df9c08fb9f0b03c6f9",
+      "file": "tests/ru/hse/client/TestServerlessClientIntegrationData.py",
+      "line": 127,
+      "rule": "B101",
+      "reason": "assert выражает проверку результата pytest. Этот код находится только в tests и не выполняет проверки доступа приложения."
+    },
+    {
+      "fingerprint": "b195ce5a981f962dfeb84d4666386dc5f3ff1ed954104966b257e4e9ef615325",
+      "file": "tests/ru/hse/client/TestServerlessClientIntegrationData.py",
+      "line": 130,
+      "rule": "B101",
+      "reason": "assert выражает проверку результата pytest. Этот код находится только в tests и не выполняет проверки доступа приложения."
+    },
+    {
+      "fingerprint": "ac146cbfee3afd03152d4bb2e5c102aff90829bbf20f16fe96a3cc01870eb95d",
+      "file": "tests/ru/hse/client/TestServerlessClientIntegrationData.py",
+      "line": 137,
+      "rule": "B105",
+      "reason": "Литерал является фиктивным паролем тестового аккаунта. Он задаёт входные данные сценария и не является секретом внешней системы."
+    },
+    {
+      "fingerprint": "3a5e09af31d1bbfd82e33ef8b8b4aa637cb47ae21ba666e94616b72d2868e5ac",
+      "file": "tests/ru/hse/client/TestServerlessClientIntegrationData.py",
+      "line": 158,
+      "rule": "B101",
+      "reason": "assert выражает проверку результата pytest. Этот код находится только в tests и не выполняет проверки доступа приложения."
+    },
+    {
+      "fingerprint": "02bbf29e8d92ad495fae0a8cadc736ac83c87328751ad3eb7321f8c3c4fad03e",
+      "file": "tests/ru/hse/client/TestServerlessClientIntegrationData.py",
+      "line": 165,
+      "rule": "B105",
+      "reason": "Литерал является фиктивным паролем тестового аккаунта. Он задаёт входные данные сценария и не является секретом внешней системы."
+    },
+    {
+      "fingerprint": "5ba9817b03efdb1ce5d454129eae135ab473c9a987ef5e32260e57776f9241be",
+      "file": "tests/ru/hse/client/TestServerlessClientIntegrationData.py",
+      "line": 190,
+      "rule": "B101",
+      "reason": "assert выражает проверку результата pytest. Этот код находится только в tests и не выполняет проверки доступа приложения."
+    },
+    {
+      "fingerprint": "0855e36661f597c8f881f194f47bed5c6ec1c61116294efe07bceb9a67e3273b",
+      "file": "tests/ru/hse/client/TestServerlessClientIntegrationData.py",
+      "line": 197,
+      "rule": "B105",
+      "reason": "Литерал является фиктивным паролем тестового аккаунта. Он задаёт входные данные сценария и не является секретом внешней системы."
+    },
+    {
+      "fingerprint": "bdd292e387936d981a059946e08e403a9998d27ef54e019ffaa0b6b3c6f016c6",
+      "file": "tests/ru/hse/client/TestServerlessClientIntegrationData.py",
+      "line": 229,
+      "rule": "B101",
+      "reason": "assert выражает проверку результата pytest. Этот код находится только в tests и не выполняет проверки доступа приложения."
+    },
+    {
+      "fingerprint": "f35a8b4d3c1fe8a3c234d311f957c5fd5c8a0633bf0dcbb3b7d680bf5892d356",
+      "file": "tests/ru/hse/client/TestServerlessClientIntegrationData.py",
+      "line": 232,
+      "rule": "B101",
+      "reason": "assert выражает проверку результата pytest. Этот код находится только в tests и не выполняет проверки доступа приложения."
+    },
+    {
+      "fingerprint": "e4433ddb075666bd49bd214dcff1365b95c3087c03e0a8bb65d7cecdf6e09aa3",
+      "file": "tests/ru/hse/client/TestServerlessClientIntegrationData.py",
+      "line": 239,
+      "rule": "B105",
+      "reason": "Литерал является фиктивным паролем тестового аккаунта. Он задаёт входные данные сценария и не является секретом внешней системы."
+    },
+    {
+      "fingerprint": "e2cbd0e45d8111948e11aa83b4704235a0d3dc7971dd08869dd4828a52156190",
+      "file": "tests/ru/hse/client/TestServerlessClientIntegrationData.py",
+      "line": 278,
+      "rule": "B101",
+      "reason": "assert выражает проверку результата pytest. Этот код находится только в tests и не выполняет проверки доступа приложения."
+    },
+    {
+      "fingerprint": "4c84c0ddd1ce3bc8a4c891a887e88eb53c5195957582a665af53891dbd4b6249",
+      "file": "tests/ru/hse/client/TestServerlessClientIntegrationData.py",
+      "line": 293,
+      "rule": "B105",
+      "reason": "Литерал является фиктивным паролем тестового аккаунта. Он задаёт входные данные сценария и не является секретом внешней системы."
+    },
+    {
+      "fingerprint": "1456aa21fbcb32abf6e8e26198c25f7468c45f2046466d41d4060e1dc31a7974",
+      "file": "tests/ru/hse/client/TestServerlessClientIntegrationData.py",
+      "line": 316,
+      "rule": "B101",
+      "reason": "assert выражает проверку результата pytest. Этот код находится только в tests и не выполняет проверки доступа приложения."
+    },
+    {
+      "fingerprint": "d8cae3100c448d505cff9a285780776478950e1ab889e5e13a628f680e163add",
+      "file": "tests/ru/hse/client/TestServerlessClientIntegrationData.py",
+      "line": 331,
+      "rule": "B105",
+      "reason": "Литерал является фиктивным паролем тестового аккаунта. Он задаёт входные данные сценария и не является секретом внешней системы."
+    },
+    {
+      "fingerprint": "ffd411c7087fef0719d76b24553befa5f1bd411e91a297a2c361d06c22a56a05",
+      "file": "tests/ru/hse/client/TestServerlessClientIntegrationData.py",
+      "line": 364,
+      "rule": "B101",
+      "reason": "assert выражает проверку результата pytest. Этот код находится только в tests и не выполняет проверки доступа приложения."
+    },
+    {
+      "fingerprint": "d81c31930f496ff80d774786b898b3672f13a6d263b2bcf0b68f7d2ced8bf24b",
+      "file": "tests/ru/hse/client/TestServerlessClientIntegrationData.py",
+      "line": 371,
+      "rule": "B105",
+      "reason": "Литерал является фиктивным паролем тестового аккаунта. Он задаёт входные данные сценария и не является секретом внешней системы."
+    },
+    {
+      "fingerprint": "c7ad170b1bcaf18653a24ff752d528d7ce0a169d4323f73080e302744cb03c73",
+      "file": "tests/ru/hse/client/TestServerlessClientIntegrationData.py",
+      "line": 394,
+      "rule": "B101",
+      "reason": "assert выражает проверку результата pytest. Этот код находится только в tests и не выполняет проверки доступа приложения."
+    },
+    {
+      "fingerprint": "42859fb327e732dff31f86109aec04a0f684518f50773eb50f205ac7d8f28710",
+      "file": "tests/ru/hse/client/TestServerlessClientIntegrationData.py",
+      "line": 397,
+      "rule": "B101",
+      "reason": "assert выражает проверку результата pytest. Этот код находится только в tests и не выполняет проверки доступа приложения."
+    },
+    {
+      "fingerprint": "53ee91092682e35ad26ddfe437c5d225dddc28ceef444b1d0f13bdd0873ae6ea",
+      "file": "tests/ru/hse/client/TestServerlessClientIntegrationData.py",
+      "line": 400,
+      "rule": "B101",
+      "reason": "assert выражает проверку результата pytest. Этот код находится только в tests и не выполняет проверки доступа приложения."
+    },
+    {
+      "fingerprint": "031dc56d876f04e8c08bd513f1e67c35d8b2ebffc5fd7a6700f06726936c610d",
+      "file": "tests/ru/hse/client/TestServerlessClientIntegrationData.py",
+      "line": 407,
+      "rule": "B105",
+      "reason": "Литерал является фиктивным паролем тестового аккаунта. Он задаёт входные данные сценария и не является секретом внешней системы."
+    },
+    {
+      "fingerprint": "2d9009837197c9d69f2579b669db1a49241f85e580fcbafd9667e2158eb19d9e",
+      "file": "tests/ru/hse/client/TestServerlessClientIntegrationData.py",
+      "line": 432,
+      "rule": "B101",
+      "reason": "assert выражает проверку результата pytest. Этот код находится только в tests и не выполняет проверки доступа приложения."
+    },
+    {
+      "fingerprint": "289b7603d88c005cfd35159ec343ca320dd0fe9d031f28a609eef8297377872b",
+      "file": "tests/ru/hse/client/TestServerlessClientIntegrationData.py",
+      "line": 439,
+      "rule": "B105",
+      "reason": "Литерал является фиктивным паролем тестового аккаунта. Он задаёт входные данные сценария и не является секретом внешней системы."
+    },
+    {
+      "fingerprint": "6ba41bad6b44211885ff91e1a8108738ca0978320f31eafd1e63c978d8d55657",
+      "file": "tests/ru/hse/client/TestServerlessClientIntegrationData.py",
+      "line": 470,
+      "rule": "B101",
+      "reason": "assert выражает проверку результата pytest. Этот код находится только в tests и не выполняет проверки доступа приложения."
+    },
+    {
+      "fingerprint": "bd48902aa46fbe27cbf8586b6968c9dc002049ccfcccb038880a1f5475399be6",
+      "file": "tests/ru/hse/client/TestServerlessClientIntegrationData.py",
+      "line": 477,
+      "rule": "B105",
+      "reason": "Литерал является фиктивным паролем тестового аккаунта. Он задаёт входные данные сценария и не является секретом внешней системы."
+    },
+    {
+      "fingerprint": "67db9f8ce7dab5084f40cc0749fc7c75ab79f077b4b0e21634aa0598a2636441",
+      "file": "tests/ru/hse/client/TestServerlessClientIntegrationData.py",
+      "line": 506,
+      "rule": "B101",
+      "reason": "assert выражает проверку результата pytest. Этот код находится только в tests и не выполняет проверки доступа приложения."
+    },
+    {
+      "fingerprint": "dcc0669fa481717b5619a559f875c2e4b99dd45c5727023484aa549ddcf2229c",
+      "file": "tests/ru/hse/client/TestServerlessClientIntegrationData.py",
+      "line": 509,
+      "rule": "B101",
+      "reason": "assert выражает проверку результата pytest. Этот код находится только в tests и не выполняет проверки доступа приложения."
+    },
+    {
+      "fingerprint": "4c8c290da2b1f1a371db39ebc42abf678e41baf8a1edde6e63f7acb1779e1698",
+      "file": "tests/ru/hse/client/TestServerlessClientIntegrationData.py",
+      "line": 516,
+      "rule": "B105",
+      "reason": "Литерал является фиктивным паролем тестового аккаунта. Он задаёт входные данные сценария и не является секретом внешней системы."
+    },
+    {
+      "fingerprint": "d9296bcbd82e147b93f63f701d6a7ca6e5f0bf81de66b06e0394330b6ac65e4a",
+      "file": "tests/ru/hse/client/TestServerlessClientIntegrationData.py",
+      "line": 553,
+      "rule": "B101",
+      "reason": "assert выражает проверку результата pytest. Этот код находится только в tests и не выполняет проверки доступа приложения."
+    },
+    {
+      "fingerprint": "c0d4dd6207e6eea94afefbd41e5b1e0d077fa03bc752cd7ab7386db571bb3c03",
+      "file": "tests/ru/hse/client/TestServerlessClientIntegrationData.py",
+      "line": 568,
+      "rule": "B105",
+      "reason": "Литерал является фиктивным паролем тестового аккаунта. Он задаёт входные данные сценария и не является секретом внешней системы."
+    },
+    {
+      "fingerprint": "17166f3b2984ff106db00215893bb1147566f3046d6cd9f34065d163f8e2ec34",
+      "file": "tests/ru/hse/client/TestServerlessClientIntegrationData.py",
+      "line": 592,
+      "rule": "B101",
+      "reason": "assert выражает проверку результата pytest. Этот код находится только в tests и не выполняет проверки доступа приложения."
+    },
+    {
+      "fingerprint": "5a3d1dce5af23b7c11e6f0bf3a2230bcceb85a4090ee2667e73f367303608f15",
+      "file": "tests/ru/hse/client/TestServerlessClientIntegrationData.py",
+      "line": 595,
+      "rule": "B101",
+      "reason": "assert выражает проверку результата pytest. Этот код находится только в tests и не выполняет проверки доступа приложения."
+    },
+    {
+      "fingerprint": "678eaa6854566e77d519fd345c9941f7c21adb208bbb93b1710bd4f1dbb3df2a",
+      "file": "tests/ru/hse/client/TestServerlessClientIntegrationData.py",
+      "line": 610,
+      "rule": "B105",
+      "reason": "Литерал является фиктивным паролем тестового аккаунта. Он задаёт входные данные сценария и не является секретом внешней системы."
+    },
+    {
+      "fingerprint": "87818b381e941b5fb1b1535263530c87f4b051f413ff6f6a66b9b9a5e2151c08",
+      "file": "tests/ru/hse/client/TestServerlessClientIntegrationData.py",
+      "line": 643,
+      "rule": "B101",
+      "reason": "assert выражает проверку результата pytest. Этот код находится только в tests и не выполняет проверки доступа приложения."
+    },
+    {
+      "fingerprint": "80e63a30712a08a3d35051cc95111adf125a6adb3cdad8ee4142dfe8a2883d13",
+      "file": "tests/test_regressions.py",
+      "line": 29,
+      "rule": "B101",
+      "reason": "assert выражает проверку результата pytest. Этот код находится только в tests и не выполняет проверки доступа приложения."
+    },
+    {
+      "fingerprint": "9c5de7d6bca10a072c2389ecbe01e8ad252a24238615e70dee5283bb302171f5",
+      "file": "tests/test_regressions.py",
+      "line": 30,
+      "rule": "B101",
+      "reason": "assert выражает проверку результата pytest. Этот код находится только в tests и не выполняет проверки доступа приложения."
+    },
+    {
+      "fingerprint": "80266299433a429290f7d1b2f064ca04d8ea8d75aab8b7441299f77af179bb0a",
+      "file": "tests/test_regressions.py",
+      "line": 44,
+      "rule": "B101",
+      "reason": "assert выражает проверку результата pytest. Этот код находится только в tests и не выполняет проверки доступа приложения."
+    },
+    {
+      "fingerprint": "9f3eaceaf72a3a43bf640fccfd349913bfa6b5fe3849b92a0aac2bac4c042fa7",
+      "file": "tests/test_regressions.py",
+      "line": 57,
+      "rule": "B101",
+      "reason": "assert выражает проверку результата pytest. Этот код находится только в tests и не выполняет проверки доступа приложения."
+    },
+    {
+      "fingerprint": "c1c4c1ef9faeafa8ba2af7cccb1d9c83a9984ee91eb1bc8614a5e22b6f69d595",
+      "file": "tests/test_regressions.py",
+      "line": 58,
+      "rule": "B101",
+      "reason": "assert выражает проверку результата pytest. Этот код находится только в tests и не выполняет проверки доступа приложения."
+    },
+    {
+      "fingerprint": "e6911850b1089572a439f9416fe6d84189b8c70cfbfaabc5e544461a5b82a28a",
+      "file": "tests/test_regressions.py",
+      "line": 59,
+      "rule": "B101",
+      "reason": "assert выражает проверку результата pytest. Этот код находится только в tests и не выполняет проверки доступа приложения."
+    },
+    {
+      "fingerprint": "7d38f99ca576fa183062a49f847378a258574b578e7910f80532453b2e8f4a17",
+      "file": "tests/test_regressions.py",
+      "line": 63,
+      "rule": "B101",
+      "reason": "assert выражает проверку результата pytest. Этот код находится только в tests и не выполняет проверки доступа приложения."
+    },
+    {
+      "fingerprint": "dbc5134d91e6386ddcd481a5a52990585ecd855baaa2dee5b15ee285393efd5c",
+      "file": "tests/test_regressions.py",
+      "line": 64,
+      "rule": "B101",
+      "reason": "assert выражает проверку результата pytest. Этот код находится только в tests и не выполняет проверки доступа приложения."
+    },
+    {
+      "fingerprint": "03d766147e7b17f72770c29ded9b344fee06720815102fe2c7c2ea9621d408af",
+      "file": "tests/test_regressions.py",
+      "line": 76,
+      "rule": "B101",
+      "reason": "assert выражает проверку результата pytest. Этот код находится только в tests и не выполняет проверки доступа приложения."
+    },
+    {
+      "fingerprint": "c6b79d34a617ee812dbe920acc1803edf3d3974b429b76394cd642ddb2446a32",
+      "file": "tests/test_regressions.py",
+      "line": 78,
+      "rule": "B101",
+      "reason": "assert выражает проверку результата pytest. Этот код находится только в tests и не выполняет проверки доступа приложения."
+    },
+    {
+      "fingerprint": "7e1bb45b9473839690dc2c2cf805eb4ddce5f7cfe5d9bbbfc538865e33ef0bcc",
+      "file": "tests/test_regressions.py",
+      "line": 79,
+      "rule": "B101",
+      "reason": "assert выражает проверку результата pytest. Этот код находится только в tests и не выполняет проверки доступа приложения."
+    },
+    {
+      "fingerprint": "e3b128e7856842d77d26ad1789f8cc713e087c341c6789785673cf98ea6c5c8f",
+      "file": "tests/test_regressions.py",
+      "line": 89,
+      "rule": "B101",
+      "reason": "assert выражает проверку результата pytest. Этот код находится только в tests и не выполняет проверки доступа приложения."
+    },
+    {
+      "fingerprint": "373bde618c7be8eba19a4c181cbd3cc2861971c80763791b966ece1099b97ad9",
+      "file": "tests/test_regressions.py",
+      "line": 90,
+      "rule": "B101",
+      "reason": "assert выражает проверку результата pytest. Этот код находится только в tests и не выполняет проверки доступа приложения."
+    },
+    {
+      "fingerprint": "37ac91734fc52d2c31c659a2c49e96b294086e15c2b37cdfe3a6d9939c74f4bf",
+      "file": "tests/test_regressions.py",
+      "line": 91,
+      "rule": "B101",
+      "reason": "assert выражает проверку результата pytest. Этот код находится только в tests и не выполняет проверки доступа приложения."
+    },
+    {
+      "fingerprint": "b9545c54b217ec1f7c70e2512f5cf0dc2344c7f96876a9e3e56ffe2241930c9d",
+      "file": "tests/test_regressions.py",
+      "line": 95,
+      "rule": "B101",
+      "reason": "assert выражает проверку результата pytest. Этот код находится только в tests и не выполняет проверки доступа приложения."
+    },
+    {
+      "fingerprint": "8bf180a9ef2f3006bbb694920bc414853dcc75134206c7f042a6895caeff5ae2",
+      "file": "tests/test_regressions.py",
+      "line": 101,
+      "rule": "B101",
+      "reason": "assert выражает проверку результата pytest. Этот код находится только в tests и не выполняет проверки доступа приложения."
+    },
+    {
+      "fingerprint": "6819f1e03e915b6b5ab038ab2298a9f8f5f0aa2a7d1385c04094f4d3d2a16aa3",
+      "file": "tests/test_regressions.py",
+      "line": 102,
+      "rule": "B101",
+      "reason": "assert выражает проверку результата pytest. Этот код находится только в tests и не выполняет проверки доступа приложения."
+    },
+    {
+      "fingerprint": "d4423fcb55ecd895e94ace06d37a46b4c54ff292341b951d6009d05a63837334",
+      "file": "tests/test_regressions.py",
+      "line": 114,
+      "rule": "B101",
+      "reason": "assert выражает проверку результата pytest. Этот код находится только в tests и не выполняет проверки доступа приложения."
+    },
+    {
+      "fingerprint": "06bbc49bb303210ee6bc1baee3512cce8412228d86a4e8055d2b6eb01a69a621",
+      "file": "tests/test_regressions.py",
+      "line": 115,
+      "rule": "B101",
+      "reason": "assert выражает проверку результата pytest. Этот код находится только в tests и не выполняет проверки доступа приложения."
+    },
+    {
+      "fingerprint": "40cce8e7256167481eedec7aba4de730ecf34cb3ff2de3c278d1be46a002feda",
+      "file": "tests/test_regressions.py",
+      "line": 116,
+      "rule": "B101",
+      "reason": "assert выражает проверку результата pytest. Этот код находится только в tests и не выполняет проверки доступа приложения."
+    },
+    {
+      "fingerprint": "1975d7cca2676d3e2780654a983306c3f393c82ffc9a510e6337b3750a0adf08",
+      "file": "tests/test_regressions.py",
+      "line": 117,
+      "rule": "B101",
+      "reason": "assert выражает проверку результата pytest. Этот код находится только в tests и не выполняет проверки доступа приложения."
+    },
+    {
+      "fingerprint": "ef20cda8ea9ee5d9fe62e83ccd671f71ff853997b1495cacd8d1a1521d4bd108",
+      "file": "tests/test_regressions.py",
+      "line": 118,
+      "rule": "B101",
+      "reason": "assert выражает проверку результата pytest. Этот код находится только в tests и не выполняет проверки доступа приложения."
+    },
+    {
+      "fingerprint": "8c7e13509612e1289a571d406e450d5baffe5a0a0bced92c8fd9e60b626925ac",
+      "file": "tests/test_regressions.py",
+      "line": 125,
+      "rule": "B101",
+      "reason": "assert выражает проверку результата pytest. Этот код находится только в tests и не выполняет проверки доступа приложения."
+    },
+    {
+      "fingerprint": "e1e46f2831e5f97b4edf11496896c4698b8037517e71502995ad90ee6c952107",
+      "file": "tests/test_regressions.py",
+      "line": 126,
+      "rule": "B101",
+      "reason": "assert выражает проверку результата pytest. Этот код находится только в tests и не выполняет проверки доступа приложения."
+    },
+    {
+      "fingerprint": "076291196cff83218f2bffc0d10e94d89cb94aa34b7ae0185dce035c5f05b410",
+      "file": "tests/test_regressions.py",
+      "line": 137,
+      "rule": "B101",
+      "reason": "assert выражает проверку результата pytest. Этот код находится только в tests и не выполняет проверки доступа приложения."
+    },
+    {
+      "fingerprint": "e45f55a18e4422629885b05d2625738dfc0bb483d7a7d1b3ede1af639477f262",
+      "file": "tests/test_regressions.py",
+      "line": 195,
+      "rule": "B101",
+      "reason": "assert выражает проверку результата pytest. Этот код находится только в tests и не выполняет проверки доступа приложения."
+    },
+    {
+      "fingerprint": "335707dad2510149b1090676d05d64c2ab93cd20560470f0fa5652cf1ff19317",
+      "file": "tests/test_regressions.py",
+      "line": 205,
+      "rule": "B101",
+      "reason": "assert выражает проверку результата pytest. Этот код находится только в tests и не выполняет проверки доступа приложения."
+    },
+    {
+      "fingerprint": "1e708a701512fbde4edc60e870cca823b8e615ac9b1254949dbb68cb04914196",
+      "file": "tests/test_regressions.py",
+      "line": 206,
+      "rule": "B101",
+      "reason": "assert выражает проверку результата pytest. Этот код находится только в tests и не выполняет проверки доступа приложения."
+    },
+    {
+      "fingerprint": "f75df6356606417c7b564f50012fcb9df02d0904306ab4389604e2b663573c8c",
+      "file": "tests/test_regressions.py",
+      "line": 216,
+      "rule": "B101",
+      "reason": "assert выражает проверку результата pytest. Этот код находится только в tests и не выполняет проверки доступа приложения."
+    },
+    {
+      "fingerprint": "1fe5c02c33c03dedbb6e1cb20333913df6716a719c23e7b509a00be2a00da45d",
+      "file": "tests/test_regressions.py",
+      "line": 217,
+      "rule": "B101",
+      "reason": "assert выражает проверку результата pytest. Этот код находится только в tests и не выполняет проверки доступа приложения."
+    },
+    {
+      "fingerprint": "e0f3c821b684e6aec37b98e26e99dc01b8d275fc1e7c3439b9c0778f4e93a9d4",
+      "file": "tests/test_regressions.py",
+      "line": 225,
+      "rule": "B101",
+      "reason": "assert выражает проверку результата pytest. Этот код находится только в tests и не выполняет проверки доступа приложения."
+    },
+    {
+      "fingerprint": "1a8ef24eb87cf5c416e7ad74d9490fbf16284e87ec78115b561fa8874580fd11",
+      "file": "tests/test_regressions.py",
+      "line": 226,
+      "rule": "B101",
+      "reason": "assert выражает проверку результата pytest. Этот код находится только в tests и не выполняет проверки доступа приложения."
+    },
+    {
+      "fingerprint": "fdcb9f8d6fb609b25bfce6a21cd178b8ae6999088e41277cc516e5e32c1a4214",
+      "file": "tests/test_regressions.py",
+      "line": 237,
+      "rule": "B101",
+      "reason": "assert выражает проверку результата pytest. Этот код находится только в tests и не выполняет проверки доступа приложения."
+    },
+    {
+      "fingerprint": "790a0921283347550d4f1e6ba300103495b835f96917c6ec4e1852fb86ebce00",
+      "file": "tests/test_regressions.py",
+      "line": 255,
+      "rule": "B101",
+      "reason": "assert выражает проверку результата pytest. Этот код находится только в tests и не выполняет проверки доступа приложения."
+    },
+    {
+      "fingerprint": "78df8e64598dcec02bca8ba855cc637319a06bdc07c78feb107061b1e696055a",
+      "file": "tests/test_regressions.py",
+      "line": 257,
+      "rule": "B101",
+      "reason": "assert выражает проверку результата pytest. Этот код находится только в tests и не выполняет проверки доступа приложения."
+    },
+    {
+      "fingerprint": "916dd1ff5a86434ad270ec59276f688c39ea384e780847cb55d6a8f9cddef21d",
+      "file": "tests/test_regressions.py",
+      "line": 258,
+      "rule": "B101",
+      "reason": "assert выражает проверку результата pytest. Этот код находится только в tests и не выполняет проверки доступа приложения."
+    },
+    {
+      "fingerprint": "dda18d163c2552026867b34b7bc17b6fadf7474097367ff04dddf61bdabe35c3",
+      "file": "tests/test_regressions.py",
+      "line": 266,
+      "rule": "B101",
+      "reason": "assert выражает проверку результата pytest. Этот код находится только в tests и не выполняет проверки доступа приложения."
+    },
+    {
+      "fingerprint": "21467c6694d43bdd3f63dc3106608486179d4d8d4b636d7fa638c585851b127a",
+      "file": "tests/test_regressions.py",
+      "line": 268,
+      "rule": "B101",
+      "reason": "assert выражает проверку результата pytest. Этот код находится только в tests и не выполняет проверки доступа приложения."
+    }
+  ]
+}

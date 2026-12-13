@@ -1,0 +1,4 @@
+$ flake8 src --extend-ignore=CCR001
+
+
+exit_code=0

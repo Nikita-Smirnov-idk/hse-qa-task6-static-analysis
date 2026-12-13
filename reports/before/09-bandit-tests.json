@@ -1,0 +1,3779 @@
+{
+  "errors": [],
+  "generated_at": "2026-12-13T11:58:00Z",
+  "metrics": {
+    "_totals": {
+      "CONFIDENCE.HIGH": 149,
+      "CONFIDENCE.LOW": 0,
+      "CONFIDENCE.MEDIUM": 33,
+      "CONFIDENCE.UNDEFINED": 0,
+      "SEVERITY.HIGH": 0,
+      "SEVERITY.LOW": 182,
+      "SEVERITY.MEDIUM": 0,
+      "SEVERITY.UNDEFINED": 0,
+      "loc": 937,
+      "nosec": 0,
+      "skipped_tests": 0
+    },
+    "tests/ru/hse/client/TestServerClientSystem.py": {
+      "CONFIDENCE.HIGH": 11,
+      "CONFIDENCE.LOW": 0,
+      "CONFIDENCE.MEDIUM": 0,
+      "CONFIDENCE.UNDEFINED": 0,
+      "SEVERITY.HIGH": 0,
+      "SEVERITY.LOW": 11,
+      "SEVERITY.MEDIUM": 0,
+      "SEVERITY.UNDEFINED": 0,
+      "loc": 72,
+      "nosec": 0,
+      "skipped_tests": 0
+    },
+    "tests/ru/hse/client/TestServerlessAccountManagerAuth.py": {
+      "CONFIDENCE.HIGH": 61,
+      "CONFIDENCE.LOW": 0,
+      "CONFIDENCE.MEDIUM": 8,
+      "CONFIDENCE.UNDEFINED": 0,
+      "SEVERITY.HIGH": 0,
+      "SEVERITY.LOW": 69,
+      "SEVERITY.MEDIUM": 0,
+      "SEVERITY.UNDEFINED": 0,
+      "loc": 214,
+      "nosec": 0,
+      "skipped_tests": 0
+    },
+    "tests/ru/hse/client/TestServerlessAccountModuleData.py": {
+      "CONFIDENCE.HIGH": 37,
+      "CONFIDENCE.LOW": 0,
+      "CONFIDENCE.MEDIUM": 0,
+      "CONFIDENCE.UNDEFINED": 0,
+      "SEVERITY.HIGH": 0,
+      "SEVERITY.LOW": 37,
+      "SEVERITY.MEDIUM": 0,
+      "SEVERITY.UNDEFINED": 0,
+      "loc": 173,
+      "nosec": 0,
+      "skipped_tests": 0
+    },
+    "tests/ru/hse/client/TestServerlessClientIntegrationAuth.py": {
+      "CONFIDENCE.HIGH": 17,
+      "CONFIDENCE.LOW": 0,
+      "CONFIDENCE.MEDIUM": 9,
+      "CONFIDENCE.UNDEFINED": 0,
+      "SEVERITY.HIGH": 0,
+      "SEVERITY.LOW": 26,
+      "SEVERITY.MEDIUM": 0,
+      "SEVERITY.UNDEFINED": 0,
+      "loc": 144,
+      "nosec": 0,
+      "skipped_tests": 0
+    },
+    "tests/ru/hse/client/TestServerlessClientIntegrationData.py": {
+      "CONFIDENCE.HIGH": 23,
+      "CONFIDENCE.LOW": 0,
+      "CONFIDENCE.MEDIUM": 16,
+      "CONFIDENCE.UNDEFINED": 0,
+      "SEVERITY.HIGH": 0,
+      "SEVERITY.LOW": 39,
+      "SEVERITY.MEDIUM": 0,
+      "SEVERITY.UNDEFINED": 0,
+      "loc": 334,
+      "nosec": 0,
+      "skipped_tests": 0
+    }
+  },
+  "results": [
+    {
+      "code": "4 import pytest\n5 from subprocess import Popen, PIPE\n6 from pathlib import Path\n",
+      "col_offset": 0,
+      "end_col_offset": 34,
+      "filename": "tests/ru/hse/client/TestServerClientSystem.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 78,
+        "link": "https://cwe.mitre.org/data/definitions/78.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Consider possible security implications associated with the subprocess module.",
+      "line_number": 5,
+      "line_range": [
+        5
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.2/blacklists/blacklist_imports.html#b404-import-subprocess",
+      "test_id": "B404",
+      "test_name": "blacklist"
+    },
+    {
+      "code": "34 \n35         process = Popen(\n36             [\"java\", \"-jar\", jar_path.name],\n37             cwd=str(server_dir),\n38             stdin=PIPE,\n39             stdout=PIPE,\n40             stderr=PIPE,\n41             text=True,\n42         )\n43 \n",
+      "col_offset": 18,
+      "end_col_offset": 9,
+      "filename": "tests/ru/hse/client/TestServerClientSystem.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 78,
+        "link": "https://cwe.mitre.org/data/definitions/78.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Starting a process with a partial executable path",
+      "line_number": 35,
+      "line_range": [
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.2/plugins/b607_start_process_with_partial_path.html",
+      "test_id": "B607",
+      "test_name": "start_process_with_partial_path"
+    },
+    {
+      "code": "34 \n35         process = Popen(\n36             [\"java\", \"-jar\", jar_path.name],\n37             cwd=str(server_dir),\n38             stdin=PIPE,\n39             stdout=PIPE,\n40             stderr=PIPE,\n41             text=True,\n42         )\n43 \n",
+      "col_offset": 18,
+      "end_col_offset": 9,
+      "filename": "tests/ru/hse/client/TestServerClientSystem.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 78,
+        "link": "https://cwe.mitre.org/data/definitions/78.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "subprocess call - check for execution of untrusted input.",
+      "line_number": 35,
+      "line_range": [
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.2/plugins/b603_subprocess_without_shell_equals_true.html",
+      "test_id": "B603",
+      "test_name": "subprocess_without_shell_equals_true"
+    },
+    {
+      "code": "52                 process.stdin.flush()\n53         except Exception:\n54             pass\n55 \n",
+      "col_offset": 8,
+      "end_col_offset": 16,
+      "filename": "tests/ru/hse/client/TestServerClientSystem.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Try, Except, Pass detected.",
+      "line_number": 53,
+      "line_range": [
+        53,
+        54
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.2/plugins/b110_try_except_pass.html",
+      "test_id": "B110",
+      "test_name": "try_except_pass"
+    },
+    {
+      "code": "64                     process.kill()\n65                 except Exception:\n66                     pass\n67 \n",
+      "col_offset": 16,
+      "end_col_offset": 24,
+      "filename": "tests/ru/hse/client/TestServerClientSystem.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Try, Except, Pass detected.",
+      "line_number": 65,
+      "line_range": [
+        65,
+        66
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.2/plugins/b110_try_except_pass.html",
+      "test_id": "B110",
+      "test_name": "try_except_pass"
+    },
+    {
+      "code": "72         #arrange\n73         rand_value = randint(0, 2000)\n74         login = f\"loginRegisterCorrect_{rand_value}\"\n",
+      "col_offset": 21,
+      "end_col_offset": 37,
+      "filename": "tests/ru/hse/client/TestServerClientSystem.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 330,
+        "link": "https://cwe.mitre.org/data/definitions/330.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Standard pseudo-random generators are not suitable for security/cryptographic purposes.",
+      "line_number": 73,
+      "line_range": [
+        73
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.2/blacklists/blacklist_calls.html#b311-random",
+      "test_id": "B311",
+      "test_name": "blacklist"
+    },
+    {
+      "code": "79         #assert\n80         assert account is not None\n81         assert account.active_session\n",
+      "col_offset": 8,
+      "end_col_offset": 34,
+      "filename": "tests/ru/hse/client/TestServerClientSystem.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 80,
+      "line_range": [
+        80
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "80         assert account is not None\n81         assert account.active_session\n82 \n",
+      "col_offset": 8,
+      "end_col_offset": 37,
+      "filename": "tests/ru/hse/client/TestServerClientSystem.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 81,
+      "line_range": [
+        81
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "86         #arrange\n87         rand_value = randint(0, 2000)\n88         login = f\"loginCorrectForRelogin_{rand_value}\"\n",
+      "col_offset": 21,
+      "end_col_offset": 37,
+      "filename": "tests/ru/hse/client/TestServerClientSystem.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 330,
+        "link": "https://cwe.mitre.org/data/definitions/330.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Standard pseudo-random generators are not suitable for security/cryptographic purposes.",
+      "line_number": 87,
+      "line_range": [
+        87
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.2/blacklists/blacklist_calls.html#b311-random",
+      "test_id": "B311",
+      "test_name": "blacklist"
+    },
+    {
+      "code": "95         #assert\n96         assert account is not None\n97         assert account.active_session\n",
+      "col_offset": 8,
+      "end_col_offset": 34,
+      "filename": "tests/ru/hse/client/TestServerClientSystem.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 96,
+      "line_range": [
+        96
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "96         assert account is not None\n97         assert account.active_session\n98 \n",
+      "col_offset": 8,
+      "end_col_offset": 37,
+      "filename": "tests/ru/hse/client/TestServerClientSystem.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 97,
+      "line_range": [
+        97
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "19         correct_login = \"user\"\n20         correct_password = \"somePassword\"\n21         encoded_password = AccountManager.get_encoded_password(\n",
+      "col_offset": 27,
+      "end_col_offset": 41,
+      "filename": "tests/ru/hse/client/TestServerlessAccountManagerAuth.py",
+      "issue_confidence": "MEDIUM",
+      "issue_cwe": {
+        "id": 259,
+        "link": "https://cwe.mitre.org/data/definitions/259.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Possible hardcoded password: 'somePassword'",
+      "line_number": 20,
+      "line_range": [
+        20
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.2/plugins/b105_hardcoded_password_string.html",
+      "test_id": "B105",
+      "test_name": "hardcoded_password_string"
+    },
+    {
+      "code": "34         #assert\n35         assert account is not None, \"Account is null after succeed login\"\n36         assert account.active_session == correct_session, \"Account session is incorrect\"\n",
+      "col_offset": 8,
+      "end_col_offset": 73,
+      "filename": "tests/ru/hse/client/TestServerlessAccountManagerAuth.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 35,
+      "line_range": [
+        35
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "35         assert account is not None, \"Account is null after succeed login\"\n36         assert account.active_session == correct_session, \"Account session is incorrect\"\n37         assert len(account_manager.get_exceptions()) == 0, \"Exceptions should be empty after successful login\"\n",
+      "col_offset": 8,
+      "end_col_offset": 88,
+      "filename": "tests/ru/hse/client/TestServerlessAccountManagerAuth.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 36,
+      "line_range": [
+        36
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "36         assert account.active_session == correct_session, \"Account session is incorrect\"\n37         assert len(account_manager.get_exceptions()) == 0, \"Exceptions should be empty after successful login\"\n38 \n",
+      "col_offset": 8,
+      "end_col_offset": 110,
+      "filename": "tests/ru/hse/client/TestServerlessAccountManagerAuth.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 37,
+      "line_range": [
+        37
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "41         correct_login = \"user\"\n42         incorrect_password = \"wrongPassword\"  # \u0418\u0441\u043f\u0440\u0430\u0432\u043b\u0435\u043d\u043e: \u0434\u043e\u043b\u0436\u043d\u043e \u043e\u0442\u043b\u0438\u0447\u0430\u0442\u044c\u0441\u044f \u043e\u0442 \u043a\u043e\u0440\u0440\u0435\u043a\u0442\u043d\u043e\u0433\u043e \u043f\u0430\u0440\u043e\u043b\u044f \u0432 \u043a\u043e\u0434\u0435 Java (\u0432 \u043e\u0440\u0438\u0433\u0438\u043d\u0430\u043b\u0435 \u043e\u0431\u0430 \u0431\u044b\u043b\u0438 somePassword)\n43         encodedIncorrect = AccountManager.get_encoded_password(incorrect_password) if hasattr(AccountManager,\n",
+      "col_offset": 29,
+      "end_col_offset": 44,
+      "filename": "tests/ru/hse/client/TestServerlessAccountManagerAuth.py",
+      "issue_confidence": "MEDIUM",
+      "issue_cwe": {
+        "id": 259,
+        "link": "https://cwe.mitre.org/data/definitions/259.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Possible hardcoded password: 'wrongPassword'",
+      "line_number": 42,
+      "line_range": [
+        42
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.2/plugins/b105_hardcoded_password_string.html",
+      "test_id": "B105",
+      "test_name": "hardcoded_password_string"
+    },
+    {
+      "code": "61         #assert\n62         assert account is None, \"Account is not null after login with invalid credentials\"\n63         assert len(exceptions) == 1, \"AccountManager contains 0 or >1 exceptions after incorrect credentials login\"\n",
+      "col_offset": 8,
+      "end_col_offset": 90,
+      "filename": "tests/ru/hse/client/TestServerlessAccountManagerAuth.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 62,
+      "line_range": [
+        62
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "62         assert account is None, \"Account is not null after login with invalid credentials\"\n63         assert len(exceptions) == 1, \"AccountManager contains 0 or >1 exceptions after incorrect credentials login\"\n64 \n",
+      "col_offset": 8,
+      "end_col_offset": 115,
+      "filename": "tests/ru/hse/client/TestServerlessAccountManagerAuth.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 63,
+      "line_range": [
+        63
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "66             response = exc.response\n67             assert response.code == OperationResponse.NO_USER_INCORRECT_PASSWORD, \"Response code is not INCORRECT CREDENTIALS after incorrect credentials call for login\"\n68             assert response.body is None, \"Response body is not null after incorrect credentials call of login\"\n",
+      "col_offset": 12,
+      "end_col_offset": 169,
+      "filename": "tests/ru/hse/client/TestServerlessAccountManagerAuth.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 67,
+      "line_range": [
+        67
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "67             assert response.code == OperationResponse.NO_USER_INCORRECT_PASSWORD, \"Response code is not INCORRECT CREDENTIALS after incorrect credentials call for login\"\n68             assert response.body is None, \"Response body is not null after incorrect credentials call of login\"\n69         else:\n",
+      "col_offset": 12,
+      "end_col_offset": 111,
+      "filename": "tests/ru/hse/client/TestServerlessAccountManagerAuth.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 68,
+      "line_range": [
+        68
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "74         correct_login = \"user\"\n75         incorrect_password = \"somePassword\"\n76         encodedIncorrect = \"mocked_encoded\"\n",
+      "col_offset": 29,
+      "end_col_offset": 43,
+      "filename": "tests/ru/hse/client/TestServerlessAccountManagerAuth.py",
+      "issue_confidence": "MEDIUM",
+      "issue_cwe": {
+        "id": 259,
+        "link": "https://cwe.mitre.org/data/definitions/259.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Possible hardcoded password: 'somePassword'",
+      "line_number": 75,
+      "line_range": [
+        75
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.2/plugins/b105_hardcoded_password_string.html",
+      "test_id": "B105",
+      "test_name": "hardcoded_password_string"
+    },
+    {
+      "code": "90         # Asserts\n91         assert account is None, \"Account \u043d\u0435 \u0434\u043e\u043b\u0436\u0435\u043d \u0431\u044b\u0442\u044c \u0441\u043e\u0437\u0434\u0430\u043d \u043f\u0440\u0438 \u0443\u0436\u0435 \u0441\u0443\u0449\u0435\u0441\u0442\u0432\u0443\u044e\u0449\u0435\u0439 \u0430\u0432\u0442\u043e\u0440\u0438\u0437\u0430\u0446\u0438\u0438\"\n92         assert len(exceptions) == 1, \"\u041a\u043e\u043b\u0438\u0447\u0435\u0441\u0442\u0432\u043e \u043e\u0448\u0438\u0431\u043e\u043a \u0434\u043e\u043b\u0436\u043d\u043e \u0431\u044b\u0442\u044c \u0440\u043e\u0432\u043d\u043e 1\"\n",
+      "col_offset": 8,
+      "end_col_offset": 143,
+      "filename": "tests/ru/hse/client/TestServerlessAccountManagerAuth.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 91,
+      "line_range": [
+        91
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "91         assert account is None, \"Account \u043d\u0435 \u0434\u043e\u043b\u0436\u0435\u043d \u0431\u044b\u0442\u044c \u0441\u043e\u0437\u0434\u0430\u043d \u043f\u0440\u0438 \u0443\u0436\u0435 \u0441\u0443\u0449\u0435\u0441\u0442\u0432\u0443\u044e\u0449\u0435\u0439 \u0430\u0432\u0442\u043e\u0440\u0438\u0437\u0430\u0446\u0438\u0438\"\n92         assert len(exceptions) == 1, \"\u041a\u043e\u043b\u0438\u0447\u0435\u0441\u0442\u0432\u043e \u043e\u0448\u0438\u0431\u043e\u043a \u0434\u043e\u043b\u0436\u043d\u043e \u0431\u044b\u0442\u044c \u0440\u043e\u0432\u043d\u043e 1\"\n93         assert isinstance(exc, OperationException), \"\u0418\u0441\u043a\u043b\u044e\u0447\u0435\u043d\u0438\u0435 \u0434\u043e\u043b\u0436\u043d\u043e \u0431\u044b\u0442\u044c \u0442\u0438\u043f\u0430 OperationException\"\n",
+      "col_offset": 8,
+      "end_col_offset": 107,
+      "filename": "tests/ru/hse/client/TestServerlessAccountManagerAuth.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 92,
+      "line_range": [
+        92
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "92         assert len(exceptions) == 1, \"\u041a\u043e\u043b\u0438\u0447\u0435\u0441\u0442\u0432\u043e \u043e\u0448\u0438\u0431\u043e\u043a \u0434\u043e\u043b\u0436\u043d\u043e \u0431\u044b\u0442\u044c \u0440\u043e\u0432\u043d\u043e 1\"\n93         assert isinstance(exc, OperationException), \"\u0418\u0441\u043a\u043b\u044e\u0447\u0435\u043d\u0438\u0435 \u0434\u043e\u043b\u0436\u043d\u043e \u0431\u044b\u0442\u044c \u0442\u0438\u043f\u0430 OperationException\"\n94         assert exc.response.body == correct_session, f\"Session_id \u0432 \u043e\u0442\u0432\u0435\u0442\u0435 \u043e\u0442\u043b\u0438\u0447\u0430\u0435\u0442\u0441\u044f \u043e\u0442 {correct_session}\"\n",
+      "col_offset": 8,
+      "end_col_offset": 124,
+      "filename": "tests/ru/hse/client/TestServerlessAccountManagerAuth.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 93,
+      "line_range": [
+        93
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "93         assert isinstance(exc, OperationException), \"\u0418\u0441\u043a\u043b\u044e\u0447\u0435\u043d\u0438\u0435 \u0434\u043e\u043b\u0436\u043d\u043e \u0431\u044b\u0442\u044c \u0442\u0438\u043f\u0430 OperationException\"\n94         assert exc.response.body == correct_session, f\"Session_id \u0432 \u043e\u0442\u0432\u0435\u0442\u0435 \u043e\u0442\u043b\u0438\u0447\u0430\u0435\u0442\u0441\u044f \u043e\u0442 {correct_session}\"\n95         assert exc.response.code == OperationResponse.ALREADY_LOGGED, \"\u041d\u0435\u0432\u0435\u0440\u043d\u044b\u0439 \u043a\u043e\u0434 \u043e\u0448\u0438\u0431\u043a\u0438 ALREADY_LOGGED\"\n",
+      "col_offset": 8,
+      "end_col_offset": 126,
+      "filename": "tests/ru/hse/client/TestServerlessAccountManagerAuth.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 94,
+      "line_range": [
+        94
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "94         assert exc.response.body == correct_session, f\"Session_id \u0432 \u043e\u0442\u0432\u0435\u0442\u0435 \u043e\u0442\u043b\u0438\u0447\u0430\u0435\u0442\u0441\u044f \u043e\u0442 {correct_session}\"\n95         assert exc.response.code == OperationResponse.ALREADY_LOGGED, \"\u041d\u0435\u0432\u0435\u0440\u043d\u044b\u0439 \u043a\u043e\u0434 \u043e\u0448\u0438\u0431\u043a\u0438 ALREADY_LOGGED\"\n96 \n",
+      "col_offset": 8,
+      "end_col_offset": 123,
+      "filename": "tests/ru/hse/client/TestServerlessAccountManagerAuth.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 95,
+      "line_range": [
+        95
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "99         correct_login = \"user\"\n100         incorrect_password = \"somePassword\"\n101         encodedIncorrect = \"mocked_encoded\"\n",
+      "col_offset": 29,
+      "end_col_offset": 43,
+      "filename": "tests/ru/hse/client/TestServerlessAccountManagerAuth.py",
+      "issue_confidence": "MEDIUM",
+      "issue_cwe": {
+        "id": 259,
+        "link": "https://cwe.mitre.org/data/definitions/259.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Possible hardcoded password: 'somePassword'",
+      "line_number": 100,
+      "line_range": [
+        100
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.2/plugins/b105_hardcoded_password_string.html",
+      "test_id": "B105",
+      "test_name": "hardcoded_password_string"
+    },
+    {
+      "code": "118         # Asserts \u0430\u043d\u0430\u043b\u043e\u0433\u0438\u0447\u043d\u044b \u043f\u0440\u0435\u0434\u044b\u0434\u0443\u0449\u0435\u043c\u0443 \u0442\u0435\u0441\u0442\u0443 \u0441 \u043f\u043e\u043f\u0440\u0430\u0432\u043a\u043e\u0439 \u043d\u0430 \u043b\u043e\u043a\u0430\u043b\u044c\u043d\u044b\u0439 \u043a\u0435\u0448:\n119         assert account is None, \"Account is not null after already logged state from local cache for login\"\n120         assert len(\n",
+      "col_offset": 8,
+      "end_col_offset": 107,
+      "filename": "tests/ru/hse/client/TestServerlessAccountManagerAuth.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 119,
+      "line_range": [
+        119
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "119         assert account is None, \"Account is not null after already logged state from local cache for login\"\n120         assert len(\n121             exceptions) == 1, \"AccountManager contains 0 or >1 errors after already logged state from local cache for login\"\n122         assert isinstance(exc,\n",
+      "col_offset": 8,
+      "end_col_offset": 124,
+      "filename": "tests/ru/hse/client/TestServerlessAccountManagerAuth.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 120,
+      "line_range": [
+        120,
+        121
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "121             exceptions) == 1, \"AccountManager contains 0 or >1 errors after already logged state from local cache for login\"\n122         assert isinstance(exc,\n123                           OperationException), \"Response is null after already logged state from local cache for login\"\n124         assert exc.response.body == correct_session, \"Response body is equal to already logged session after already logged state from local cache for login\"\n",
+      "col_offset": 8,
+      "end_col_offset": 119,
+      "filename": "tests/ru/hse/client/TestServerlessAccountManagerAuth.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 122,
+      "line_range": [
+        122,
+        123
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "123                           OperationException), \"Response is null after already logged state from local cache for login\"\n124         assert exc.response.body == correct_session, \"Response body is equal to already logged session after already logged state from local cache for login\"\n125         assert exc.response.code == OperationResponse.ALREADY_LOGGED, \"Response code is not ALREADY LOGGED after already logged state from local cache for login\"\n",
+      "col_offset": 8,
+      "end_col_offset": 157,
+      "filename": "tests/ru/hse/client/TestServerlessAccountManagerAuth.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 124,
+      "line_range": [
+        124
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "124         assert exc.response.body == correct_session, \"Response body is equal to already logged session after already logged state from local cache for login\"\n125         assert exc.response.code == OperationResponse.ALREADY_LOGGED, \"Response code is not ALREADY LOGGED after already logged state from local cache for login\"\n126 \n",
+      "col_offset": 8,
+      "end_col_offset": 161,
+      "filename": "tests/ru/hse/client/TestServerlessAccountManagerAuth.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 125,
+      "line_range": [
+        125
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "131         correct_login = \"user\"\n132         correct_password = \"somePassword\"\n133         encoded_password = AccountManager.get_encoded_password(correct_password)\n",
+      "col_offset": 27,
+      "end_col_offset": 41,
+      "filename": "tests/ru/hse/client/TestServerlessAccountManagerAuth.py",
+      "issue_confidence": "MEDIUM",
+      "issue_cwe": {
+        "id": 259,
+        "link": "https://cwe.mitre.org/data/definitions/259.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Possible hardcoded password: 'somePassword'",
+      "line_number": 132,
+      "line_range": [
+        132
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.2/plugins/b105_hardcoded_password_string.html",
+      "test_id": "B105",
+      "test_name": "hardcoded_password_string"
+    },
+    {
+      "code": "147         # assert\n148         assert logout_result is True, \"False returned after succeed call of logout on correct state and credentials\"\n149         assert len(\n",
+      "col_offset": 8,
+      "end_col_offset": 116,
+      "filename": "tests/ru/hse/client/TestServerlessAccountManagerAuth.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 148,
+      "line_range": [
+        148
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "148         assert logout_result is True, \"False returned after succeed call of logout on correct state and credentials\"\n149         assert len(\n150             account_manager.get_exceptions()) == 0, \"Exceptions happens during succeed call of logout on correct state and credentials\"\n151 \n",
+      "col_offset": 8,
+      "end_col_offset": 135,
+      "filename": "tests/ru/hse/client/TestServerlessAccountManagerAuth.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 149,
+      "line_range": [
+        149,
+        150
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "155         correct_login = \"user\"\n156         correct_password = \"somePassword\"\n157         encoded_password = AccountManager.get_encoded_password(correct_password)\n",
+      "col_offset": 27,
+      "end_col_offset": 41,
+      "filename": "tests/ru/hse/client/TestServerlessAccountManagerAuth.py",
+      "issue_confidence": "MEDIUM",
+      "issue_cwe": {
+        "id": 259,
+        "link": "https://cwe.mitre.org/data/definitions/259.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Possible hardcoded password: 'somePassword'",
+      "line_number": 156,
+      "line_range": [
+        156
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.2/plugins/b105_hardcoded_password_string.html",
+      "test_id": "B105",
+      "test_name": "hardcoded_password_string"
+    },
+    {
+      "code": "172         # assert\n173         assert logout_result is False, \"Logout result is true for not_logged code from remote server during logout\"\n174         assert len(\n",
+      "col_offset": 8,
+      "end_col_offset": 115,
+      "filename": "tests/ru/hse/client/TestServerlessAccountManagerAuth.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 173,
+      "line_range": [
+        173
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "173         assert logout_result is False, \"Logout result is true for not_logged code from remote server during logout\"\n174         assert len(\n175             account_manager.get_exceptions()) == 1, \"There are 0 or >1 exceptions for not_logged code from remote server during logout\"\n176         assert exc.response is not None, \"Response is null for not_logged code from remote server during logout\"\n",
+      "col_offset": 8,
+      "end_col_offset": 135,
+      "filename": "tests/ru/hse/client/TestServerlessAccountManagerAuth.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 174,
+      "line_range": [
+        174,
+        175
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "175             account_manager.get_exceptions()) == 1, \"There are 0 or >1 exceptions for not_logged code from remote server during logout\"\n176         assert exc.response is not None, \"Response is null for not_logged code from remote server during logout\"\n177         assert exc.response.body is None, \"Response body is null for NOT LOGGED not_logged code from remote server during logout\"\n",
+      "col_offset": 8,
+      "end_col_offset": 112,
+      "filename": "tests/ru/hse/client/TestServerlessAccountManagerAuth.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 176,
+      "line_range": [
+        176
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "176         assert exc.response is not None, \"Response is null for not_logged code from remote server during logout\"\n177         assert exc.response.body is None, \"Response body is null for NOT LOGGED not_logged code from remote server during logout\"\n178         assert exc.response.code == OperationResponse.NOT_LOGGED, \"Response code is not NOT LOGGED not_logged code from remote server during logout\"\n",
+      "col_offset": 8,
+      "end_col_offset": 129,
+      "filename": "tests/ru/hse/client/TestServerlessAccountManagerAuth.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 177,
+      "line_range": [
+        177
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "177         assert exc.response.body is None, \"Response body is null for NOT LOGGED not_logged code from remote server during logout\"\n178         assert exc.response.code == OperationResponse.NOT_LOGGED, \"Response code is not NOT LOGGED not_logged code from remote server during logout\"\n179 \n",
+      "col_offset": 8,
+      "end_col_offset": 148,
+      "filename": "tests/ru/hse/client/TestServerlessAccountManagerAuth.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 178,
+      "line_range": [
+        178
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "183         correct_login = \"user\"\n184         correct_password = \"somePassword\"\n185         encoded_password = AccountManager.get_encoded_password(correct_password)\n",
+      "col_offset": 27,
+      "end_col_offset": 41,
+      "filename": "tests/ru/hse/client/TestServerlessAccountManagerAuth.py",
+      "issue_confidence": "MEDIUM",
+      "issue_cwe": {
+        "id": 259,
+        "link": "https://cwe.mitre.org/data/definitions/259.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Possible hardcoded password: 'somePassword'",
+      "line_number": 184,
+      "line_range": [
+        184
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.2/plugins/b105_hardcoded_password_string.html",
+      "test_id": "B105",
+      "test_name": "hardcoded_password_string"
+    },
+    {
+      "code": "201         # assert\n202         assert logout_result is False, \"Logout result is true for logout call with no account in cache\"\n203         assert len(\n",
+      "col_offset": 8,
+      "end_col_offset": 103,
+      "filename": "tests/ru/hse/client/TestServerlessAccountManagerAuth.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 202,
+      "line_range": [
+        202
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "202         assert logout_result is False, \"Logout result is true for logout call with no account in cache\"\n203         assert len(\n204             account_manager.get_exceptions()) == 1, \"There are 0 or >1 exceptions for logout call with no account in cache\"\n205         assert exc.response is not None, \"Response is null for logout call with no account in cache\"\n",
+      "col_offset": 8,
+      "end_col_offset": 123,
+      "filename": "tests/ru/hse/client/TestServerlessAccountManagerAuth.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 203,
+      "line_range": [
+        203,
+        204
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "204             account_manager.get_exceptions()) == 1, \"There are 0 or >1 exceptions for logout call with no account in cache\"\n205         assert exc.response is not None, \"Response is null for logout call with no account in cache\"\n206         assert exc.response.body is None, \"Response body is not null for logout call with no account in cache\"\n",
+      "col_offset": 8,
+      "end_col_offset": 100,
+      "filename": "tests/ru/hse/client/TestServerlessAccountManagerAuth.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 205,
+      "line_range": [
+        205
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "205         assert exc.response is not None, \"Response is null for logout call with no account in cache\"\n206         assert exc.response.body is None, \"Response body is not null for logout call with no account in cache\"\n207         assert exc.response.code == OperationResponse.NOT_LOGGED, \"Response code is not NOT LOGGED for logout call with no account in cache\"\n",
+      "col_offset": 8,
+      "end_col_offset": 110,
+      "filename": "tests/ru/hse/client/TestServerlessAccountManagerAuth.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 206,
+      "line_range": [
+        206
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "206         assert exc.response.body is None, \"Response body is not null for logout call with no account in cache\"\n207         assert exc.response.code == OperationResponse.NOT_LOGGED, \"Response code is not NOT LOGGED for logout call with no account in cache\"\n208 \n",
+      "col_offset": 8,
+      "end_col_offset": 140,
+      "filename": "tests/ru/hse/client/TestServerlessAccountManagerAuth.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 207,
+      "line_range": [
+        207
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "219         exc = excinfo.value\n220         assert exc is not None, \"Exception is null after account manager init with first null argument\"\n221         assert exc.response is not None, \"Exception response is null after account manager init with first null argument\"\n",
+      "col_offset": 8,
+      "end_col_offset": 103,
+      "filename": "tests/ru/hse/client/TestServerlessAccountManagerAuth.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 220,
+      "line_range": [
+        220
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "220         assert exc is not None, \"Exception is null after account manager init with first null argument\"\n221         assert exc.response is not None, \"Exception response is null after account manager init with first null argument\"\n222         assert exc.response.code == OperationResponse.NULL_ARGUMENT, \\\n",
+      "col_offset": 8,
+      "end_col_offset": 121,
+      "filename": "tests/ru/hse/client/TestServerlessAccountManagerAuth.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 221,
+      "line_range": [
+        221
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "221         assert exc.response is not None, \"Exception response is null after account manager init with first null argument\"\n222         assert exc.response.code == OperationResponse.NULL_ARGUMENT, \\\n223             \"Exception response code is not NULL ARGUMENT after account manager init with first null argument\"\n224         assert exc.response.body is None, \\\n",
+      "col_offset": 8,
+      "end_col_offset": 110,
+      "filename": "tests/ru/hse/client/TestServerlessAccountManagerAuth.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 222,
+      "line_range": [
+        222,
+        223
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "223             \"Exception response code is not NULL ARGUMENT after account manager init with first null argument\"\n224         assert exc.response.body is None, \\\n225             \"Exception response body is not null after account manager init with first null argument\"\n226 \n",
+      "col_offset": 8,
+      "end_col_offset": 101,
+      "filename": "tests/ru/hse/client/TestServerlessAccountManagerAuth.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 224,
+      "line_range": [
+        224,
+        225
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "234         exc = excinfo.value\n235         assert exc is not None, \"Exception is null after account manager init with second null argument\"\n236         assert exc.response is not None, \"Exception response is null after account manager init with second null argument\"\n",
+      "col_offset": 8,
+      "end_col_offset": 104,
+      "filename": "tests/ru/hse/client/TestServerlessAccountManagerAuth.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 235,
+      "line_range": [
+        235
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "235         assert exc is not None, \"Exception is null after account manager init with second null argument\"\n236         assert exc.response is not None, \"Exception response is null after account manager init with second null argument\"\n237         assert exc.response.code == OperationResponse.NULL_ARGUMENT, \\\n",
+      "col_offset": 8,
+      "end_col_offset": 122,
+      "filename": "tests/ru/hse/client/TestServerlessAccountManagerAuth.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 236,
+      "line_range": [
+        236
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "236         assert exc.response is not None, \"Exception response is null after account manager init with second null argument\"\n237         assert exc.response.code == OperationResponse.NULL_ARGUMENT, \\\n238             \"Exception response code is not NULL ARGUMENT after account manager init with second null argument\"\n239         assert exc.response.body is None, \\\n",
+      "col_offset": 8,
+      "end_col_offset": 111,
+      "filename": "tests/ru/hse/client/TestServerlessAccountManagerAuth.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 237,
+      "line_range": [
+        237,
+        238
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "238             \"Exception response code is not NULL ARGUMENT after account manager init with second null argument\"\n239         assert exc.response.body is None, \\\n240             \"Exception response body is not null after account manager init with second null argument\"\n241 \n",
+      "col_offset": 8,
+      "end_col_offset": 102,
+      "filename": "tests/ru/hse/client/TestServerlessAccountManagerAuth.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 239,
+      "line_range": [
+        239,
+        240
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "249         exc = excinfo.value\n250         assert exc is not None, \"Exception is null after account manager init with both null arguments\"\n251         assert exc.response is not None, \"Exception response is null after account manager init with both null arguments\"\n",
+      "col_offset": 8,
+      "end_col_offset": 103,
+      "filename": "tests/ru/hse/client/TestServerlessAccountManagerAuth.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 250,
+      "line_range": [
+        250
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "250         assert exc is not None, \"Exception is null after account manager init with both null arguments\"\n251         assert exc.response is not None, \"Exception response is null after account manager init with both null arguments\"\n252         assert exc.response.code == OperationResponse.NULL_ARGUMENT, \\\n",
+      "col_offset": 8,
+      "end_col_offset": 121,
+      "filename": "tests/ru/hse/client/TestServerlessAccountManagerAuth.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 251,
+      "line_range": [
+        251
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "251         assert exc.response is not None, \"Exception response is null after account manager init with both null arguments\"\n252         assert exc.response.code == OperationResponse.NULL_ARGUMENT, \\\n253             \"Exception response code is not NULL ARGUMENT after account manager init with both null arguments\"\n254         assert exc.response.body is None, \\\n",
+      "col_offset": 8,
+      "end_col_offset": 110,
+      "filename": "tests/ru/hse/client/TestServerlessAccountManagerAuth.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 252,
+      "line_range": [
+        252,
+        253
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "253             \"Exception response code is not NULL ARGUMENT after account manager init with both null arguments\"\n254         assert exc.response.body is None, \\\n255             \"Exception response body is not null after account manager init with both null arguments\"\n256 \n",
+      "col_offset": 8,
+      "end_col_offset": 101,
+      "filename": "tests/ru/hse/client/TestServerlessAccountManagerAuth.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 254,
+      "line_range": [
+        254,
+        255
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "268         # Assert\n269         assert account is None, \"Account is not null after login call with first null argument\"\n270         assert len(exceptions) == 1, \\\n",
+      "col_offset": 8,
+      "end_col_offset": 95,
+      "filename": "tests/ru/hse/client/TestServerlessAccountManagerAuth.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 269,
+      "line_range": [
+        269
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "269         assert account is None, \"Account is not null after login call with first null argument\"\n270         assert len(exceptions) == 1, \\\n271             \"There are 0 or >1 exceptions after login call with first null argument\"\n272         assert exc.response is not None, \\\n",
+      "col_offset": 8,
+      "end_col_offset": 84,
+      "filename": "tests/ru/hse/client/TestServerlessAccountManagerAuth.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 270,
+      "line_range": [
+        270,
+        271
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "271             \"There are 0 or >1 exceptions after login call with first null argument\"\n272         assert exc.response is not None, \\\n273             \"Exception response is null after login call with first null argument\"\n274         assert exc.response.code == OperationResponse.NULL_ARGUMENT, \\\n",
+      "col_offset": 8,
+      "end_col_offset": 82,
+      "filename": "tests/ru/hse/client/TestServerlessAccountManagerAuth.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 272,
+      "line_range": [
+        272,
+        273
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "273             \"Exception response is null after login call with first null argument\"\n274         assert exc.response.code == OperationResponse.NULL_ARGUMENT, \\\n275             \"Exception response code is not NULL ARGUMENT after login call with first null argument\"\n276         assert exc.response.body is None, \\\n",
+      "col_offset": 8,
+      "end_col_offset": 100,
+      "filename": "tests/ru/hse/client/TestServerlessAccountManagerAuth.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 274,
+      "line_range": [
+        274,
+        275
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "275             \"Exception response code is not NULL ARGUMENT after login call with first null argument\"\n276         assert exc.response.body is None, \\\n277             \"Exception response body is not null after login call with first null argument\"\n278 \n",
+      "col_offset": 8,
+      "end_col_offset": 91,
+      "filename": "tests/ru/hse/client/TestServerlessAccountManagerAuth.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 276,
+      "line_range": [
+        276,
+        277
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "289         # assert\n290         assert account is None, \"Account is not null after login call with second null argument\"\n291         assert len(exceptions) == 1, \"There are 0 or >1 exceptions after login call with second null argument\"\n",
+      "col_offset": 8,
+      "end_col_offset": 96,
+      "filename": "tests/ru/hse/client/TestServerlessAccountManagerAuth.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 290,
+      "line_range": [
+        290
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "290         assert account is None, \"Account is not null after login call with second null argument\"\n291         assert len(exceptions) == 1, \"There are 0 or >1 exceptions after login call with second null argument\"\n292         assert exc.response is not None, \"Exception response is null after login call with second null argument\"\n",
+      "col_offset": 8,
+      "end_col_offset": 110,
+      "filename": "tests/ru/hse/client/TestServerlessAccountManagerAuth.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 291,
+      "line_range": [
+        291
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "291         assert len(exceptions) == 1, \"There are 0 or >1 exceptions after login call with second null argument\"\n292         assert exc.response is not None, \"Exception response is null after login call with second null argument\"\n293         assert exc.response.code == OperationResponse.NULL_ARGUMENT, \"Exception response code is not NULL ARGUMENT after login call with second null argument\"\n",
+      "col_offset": 8,
+      "end_col_offset": 112,
+      "filename": "tests/ru/hse/client/TestServerlessAccountManagerAuth.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 292,
+      "line_range": [
+        292
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "292         assert exc.response is not None, \"Exception response is null after login call with second null argument\"\n293         assert exc.response.code == OperationResponse.NULL_ARGUMENT, \"Exception response code is not NULL ARGUMENT after login call with second null argument\"\n294         assert exc.response.body is None, \"Exception response body is not null after login call with second null argument\"\n",
+      "col_offset": 8,
+      "end_col_offset": 158,
+      "filename": "tests/ru/hse/client/TestServerlessAccountManagerAuth.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 293,
+      "line_range": [
+        293
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "293         assert exc.response.code == OperationResponse.NULL_ARGUMENT, \"Exception response code is not NULL ARGUMENT after login call with second null argument\"\n294         assert exc.response.body is None, \"Exception response body is not null after login call with second null argument\"\n295 \n",
+      "col_offset": 8,
+      "end_col_offset": 122,
+      "filename": "tests/ru/hse/client/TestServerlessAccountManagerAuth.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 294,
+      "line_range": [
+        294
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "306         # assert\n307         assert not logout_result, \"Logout result is true after logout call with null argument\"\n308         assert len(exceptions) == 1, \"There are 0 or >1 exceptions after logout call with null argument\"\n",
+      "col_offset": 8,
+      "end_col_offset": 94,
+      "filename": "tests/ru/hse/client/TestServerlessAccountManagerAuth.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 307,
+      "line_range": [
+        307
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "307         assert not logout_result, \"Logout result is true after logout call with null argument\"\n308         assert len(exceptions) == 1, \"There are 0 or >1 exceptions after logout call with null argument\"\n309         assert exc.response is not None, \"Exception response is null after logout call with null argument\"\n",
+      "col_offset": 8,
+      "end_col_offset": 104,
+      "filename": "tests/ru/hse/client/TestServerlessAccountManagerAuth.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 308,
+      "line_range": [
+        308
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "308         assert len(exceptions) == 1, \"There are 0 or >1 exceptions after logout call with null argument\"\n309         assert exc.response is not None, \"Exception response is null after logout call with null argument\"\n310         assert exc.response.code == OperationResponse.NULL_ARGUMENT, \"Exception response code is not NULL ARGUMENT after logout call with null argument\"\n",
+      "col_offset": 8,
+      "end_col_offset": 106,
+      "filename": "tests/ru/hse/client/TestServerlessAccountManagerAuth.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 309,
+      "line_range": [
+        309
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "309         assert exc.response is not None, \"Exception response is null after logout call with null argument\"\n310         assert exc.response.code == OperationResponse.NULL_ARGUMENT, \"Exception response code is not NULL ARGUMENT after logout call with null argument\"\n311         assert exc.response.body is None, \"Exception response body is not null after logout call with null argument\"\n",
+      "col_offset": 8,
+      "end_col_offset": 152,
+      "filename": "tests/ru/hse/client/TestServerlessAccountManagerAuth.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 310,
+      "line_range": [
+        310
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "310         assert exc.response.code == OperationResponse.NULL_ARGUMENT, \"Exception response code is not NULL ARGUMENT after logout call with null argument\"\n311         assert exc.response.body is None, \"Exception response body is not null after logout call with null argument\"\n312 \n",
+      "col_offset": 8,
+      "end_col_offset": 116,
+      "filename": "tests/ru/hse/client/TestServerlessAccountManagerAuth.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 311,
+      "line_range": [
+        311
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "316         correct_login = \"user\"\n317         correct_password = \"somePassword\"\n318         encoded_password = AccountManager.get_encoded_password(correct_password)\n",
+      "col_offset": 27,
+      "end_col_offset": 41,
+      "filename": "tests/ru/hse/client/TestServerlessAccountManagerAuth.py",
+      "issue_confidence": "MEDIUM",
+      "issue_cwe": {
+        "id": 259,
+        "link": "https://cwe.mitre.org/data/definitions/259.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Possible hardcoded password: 'somePassword'",
+      "line_number": 317,
+      "line_range": [
+        317
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.2/plugins/b105_hardcoded_password_string.html",
+      "test_id": "B105",
+      "test_name": "hardcoded_password_string"
+    },
+    {
+      "code": "337         # assert\n338         assert not logout_result, \"logout result is true for logout call with server answer INCORRECT SESSION\"\n339         assert len(exceptions) == 1, \"There are 0 or >1 exceptions for logout call with server answer INCORRECT SESSION\"\n",
+      "col_offset": 8,
+      "end_col_offset": 110,
+      "filename": "tests/ru/hse/client/TestServerlessAccountManagerAuth.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 338,
+      "line_range": [
+        338
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "338         assert not logout_result, \"logout result is true for logout call with server answer INCORRECT SESSION\"\n339         assert len(exceptions) == 1, \"There are 0 or >1 exceptions for logout call with server answer INCORRECT SESSION\"\n340         assert exc.response is not None, \"Exception response is null for logout call with server answer INCORRECT SESSION\"\n",
+      "col_offset": 8,
+      "end_col_offset": 120,
+      "filename": "tests/ru/hse/client/TestServerlessAccountManagerAuth.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 339,
+      "line_range": [
+        339
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "339         assert len(exceptions) == 1, \"There are 0 or >1 exceptions for logout call with server answer INCORRECT SESSION\"\n340         assert exc.response is not None, \"Exception response is null for logout call with server answer INCORRECT SESSION\"\n341         assert exc.response.code == OperationResponse.INCORRECT_SESSION, \"Exception response code is not INCORRECT SESSION for logout call with server answer INCORRECT SESSION\"\n",
+      "col_offset": 8,
+      "end_col_offset": 122,
+      "filename": "tests/ru/hse/client/TestServerlessAccountManagerAuth.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 340,
+      "line_range": [
+        340
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "340         assert exc.response is not None, \"Exception response is null for logout call with server answer INCORRECT SESSION\"\n341         assert exc.response.code == OperationResponse.INCORRECT_SESSION, \"Exception response code is not INCORRECT SESSION for logout call with server answer INCORRECT SESSION\"\n342         assert exc.response.body is None, \"Exception response body is not null for logout call with server answer INCORRECT SESSION\"\n",
+      "col_offset": 8,
+      "end_col_offset": 176,
+      "filename": "tests/ru/hse/client/TestServerlessAccountManagerAuth.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 341,
+      "line_range": [
+        341
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "341         assert exc.response.code == OperationResponse.INCORRECT_SESSION, \"Exception response code is not INCORRECT SESSION for logout call with server answer INCORRECT SESSION\"\n342         assert exc.response.body is None, \"Exception response body is not null for logout call with server answer INCORRECT SESSION\"\n",
+      "col_offset": 8,
+      "end_col_offset": 132,
+      "filename": "tests/ru/hse/client/TestServerlessAccountManagerAuth.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 342,
+      "line_range": [
+        342
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "26         #assert\n27         assert response is not None, \"Deposit function return is null for connection error\"\n28         assert response.code == OperationResponse.CONNECTION_ERROR, \"Error code incorrect during deposit\"\n",
+      "col_offset": 8,
+      "end_col_offset": 91,
+      "filename": "tests/ru/hse/client/TestServerlessAccountModuleData.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 27,
+      "line_range": [
+        27
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "27         assert response is not None, \"Deposit function return is null for connection error\"\n28         assert response.code == OperationResponse.CONNECTION_ERROR, \"Error code incorrect during deposit\"\n29         assert response.body is None, \"Body should be null for connection error\"\n",
+      "col_offset": 8,
+      "end_col_offset": 105,
+      "filename": "tests/ru/hse/client/TestServerlessAccountModuleData.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 28,
+      "line_range": [
+        28
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "28         assert response.code == OperationResponse.CONNECTION_ERROR, \"Error code incorrect during deposit\"\n29         assert response.body is None, \"Body should be null for connection error\"\n30 \n",
+      "col_offset": 8,
+      "end_col_offset": 80,
+      "filename": "tests/ru/hse/client/TestServerlessAccountModuleData.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 29,
+      "line_range": [
+        29
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "48         #assert\n49         assert response is not None, \"Response is null for correct deposit\"\n50         assert response.code == OperationResponse.SUCCEED, \"Response code is not succeed for correct deposit\"\n",
+      "col_offset": 8,
+      "end_col_offset": 75,
+      "filename": "tests/ru/hse/client/TestServerlessAccountModuleData.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 49,
+      "line_range": [
+        49
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "49         assert response is not None, \"Response is null for correct deposit\"\n50         assert response.code == OperationResponse.SUCCEED, \"Response code is not succeed for correct deposit\"\n51         assert response.body is not None, \"Response data field is null for correct deposit\"\n",
+      "col_offset": 8,
+      "end_col_offset": 109,
+      "filename": "tests/ru/hse/client/TestServerlessAccountModuleData.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 50,
+      "line_range": [
+        50
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "50         assert response.code == OperationResponse.SUCCEED, \"Response code is not succeed for correct deposit\"\n51         assert response.body is not None, \"Response data field is null for correct deposit\"\n52         assert isinstance(response.body, float), \"Response data field value has incorrect type for correct deposit\"\n",
+      "col_offset": 8,
+      "end_col_offset": 91,
+      "filename": "tests/ru/hse/client/TestServerlessAccountModuleData.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 51,
+      "line_range": [
+        51
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "51         assert response.body is not None, \"Response data field is null for correct deposit\"\n52         assert isinstance(response.body, float), \"Response data field value has incorrect type for correct deposit\"\n53         assert math.isclose(response.body, delta_correct,\n",
+      "col_offset": 8,
+      "end_col_offset": 115,
+      "filename": "tests/ru/hse/client/TestServerlessAccountModuleData.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 52,
+      "line_range": [
+        52
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "52         assert isinstance(response.body, float), \"Response data field value has incorrect type for correct deposit\"\n53         assert math.isclose(response.body, delta_correct,\n54                             rel_tol=1e-3), \"Returned balance after correct deposit is not equal to value added by deposit\"\n55 \n",
+      "col_offset": 8,
+      "end_col_offset": 122,
+      "filename": "tests/ru/hse/client/TestServerlessAccountModuleData.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 53,
+      "line_range": [
+        53,
+        54
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "80         code_message = OperationResponse.code_to_error_message(exception_code)\n81         assert response is not None, f\"Response is null on deposit with system code({code_message})\"\n82         assert response.code == exception_code, f\"Response return value is not expected system code for incorrect deposit ({code_message})\"\n",
+      "col_offset": 8,
+      "end_col_offset": 100,
+      "filename": "tests/ru/hse/client/TestServerlessAccountModuleData.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 81,
+      "line_range": [
+        81
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "81         assert response is not None, f\"Response is null on deposit with system code({code_message})\"\n82         assert response.code == exception_code, f\"Response return value is not expected system code for incorrect deposit ({code_message})\"\n83         assert response.body is None, f\"Reponse data field is not null for server code where it needs to be so({code_message})\"\n",
+      "col_offset": 8,
+      "end_col_offset": 139,
+      "filename": "tests/ru/hse/client/TestServerlessAccountModuleData.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 82,
+      "line_range": [
+        82
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "82         assert response.code == exception_code, f\"Response return value is not expected system code for incorrect deposit ({code_message})\"\n83         assert response.body is None, f\"Reponse data field is not null for server code where it needs to be so({code_message})\"\n84 \n",
+      "col_offset": 8,
+      "end_col_offset": 127,
+      "filename": "tests/ru/hse/client/TestServerlessAccountModuleData.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 83,
+      "line_range": [
+        83
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "96         #assert\n97         assert response is not None, \"Response is not null for withdraw on not connected account\"\n98         assert response.code == OperationResponse.CONNECTION_ERROR, \"Response code is not connection error for not connected account and withdraw call\"\n",
+      "col_offset": 8,
+      "end_col_offset": 97,
+      "filename": "tests/ru/hse/client/TestServerlessAccountModuleData.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 97,
+      "line_range": [
+        97
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "97         assert response is not None, \"Response is not null for withdraw on not connected account\"\n98         assert response.code == OperationResponse.CONNECTION_ERROR, \"Response code is not connection error for not connected account and withdraw call\"\n99         assert response.body is None, \"Response code is not null for withdraw on not connected account\"\n",
+      "col_offset": 8,
+      "end_col_offset": 151,
+      "filename": "tests/ru/hse/client/TestServerlessAccountModuleData.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 98,
+      "line_range": [
+        98
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "98         assert response.code == OperationResponse.CONNECTION_ERROR, \"Response code is not connection error for not connected account and withdraw call\"\n99         assert response.body is None, \"Response code is not null for withdraw on not connected account\"\n100 \n",
+      "col_offset": 8,
+      "end_col_offset": 103,
+      "filename": "tests/ru/hse/client/TestServerlessAccountModuleData.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 99,
+      "line_range": [
+        99
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "119         # Assert\n120         assert response is not None, \"Response is null for too-much call on withdraw\"\n121         assert response.code == OperationResponse.NO_MONEY, \"Response code is not NO_MONEY for too-much withdraw call\"\n",
+      "col_offset": 8,
+      "end_col_offset": 85,
+      "filename": "tests/ru/hse/client/TestServerlessAccountModuleData.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 120,
+      "line_range": [
+        120
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "120         assert response is not None, \"Response is null for too-much call on withdraw\"\n121         assert response.code == OperationResponse.NO_MONEY, \"Response code is not NO_MONEY for too-much withdraw call\"\n122         assert math.isclose(response.body, init_balance,\n",
+      "col_offset": 8,
+      "end_col_offset": 118,
+      "filename": "tests/ru/hse/client/TestServerlessAccountModuleData.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 121,
+      "line_range": [
+        121
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "121         assert response.code == OperationResponse.NO_MONEY, \"Response code is not NO_MONEY for too-much withdraw call\"\n122         assert math.isclose(response.body, init_balance,\n123                             rel_tol=1e-3), \"Response data is not a start balance for NO_MONEY on too-much withdraw\"\n124 \n",
+      "col_offset": 8,
+      "end_col_offset": 115,
+      "filename": "tests/ru/hse/client/TestServerlessAccountModuleData.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 122,
+      "line_range": [
+        122,
+        123
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "148         #assert\n149         assert response is not None, \"Response is null for correct withdraw\"\n150         assert response.code == OperationResponse.SUCCEED, \"Response code is not Succeed for correct withdraw\"\n",
+      "col_offset": 8,
+      "end_col_offset": 76,
+      "filename": "tests/ru/hse/client/TestServerlessAccountModuleData.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 149,
+      "line_range": [
+        149
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "149         assert response is not None, \"Response is null for correct withdraw\"\n150         assert response.code == OperationResponse.SUCCEED, \"Response code is not Succeed for correct withdraw\"\n151         assert response.body is not None, \"Response data is null when it needs to be not-null for correct withdraw\"\n",
+      "col_offset": 8,
+      "end_col_offset": 110,
+      "filename": "tests/ru/hse/client/TestServerlessAccountModuleData.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 150,
+      "line_range": [
+        150
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "150         assert response.code == OperationResponse.SUCCEED, \"Response code is not Succeed for correct withdraw\"\n151         assert response.body is not None, \"Response data is null when it needs to be not-null for correct withdraw\"\n152         assert isinstance(response.body, float), \"Response data type is not Double as expected for correct withdraw\"\n",
+      "col_offset": 8,
+      "end_col_offset": 115,
+      "filename": "tests/ru/hse/client/TestServerlessAccountModuleData.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 151,
+      "line_range": [
+        151
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "151         assert response.body is not None, \"Response data is null when it needs to be not-null for correct withdraw\"\n152         assert isinstance(response.body, float), \"Response data type is not Double as expected for correct withdraw\"\n153         assert math.isclose(response.body, delta_correct_deposit - delta_correct_withdraw, rel_tol=1e-3), \\\n",
+      "col_offset": 8,
+      "end_col_offset": 116,
+      "filename": "tests/ru/hse/client/TestServerlessAccountModuleData.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 152,
+      "line_range": [
+        152
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "152         assert isinstance(response.body, float), \"Response data type is not Double as expected for correct withdraw\"\n153         assert math.isclose(response.body, delta_correct_deposit - delta_correct_withdraw, rel_tol=1e-3), \\\n154             \"Withdraw result is not equal to deposit-withdraw for correct withdraw\"\n155 \n",
+      "col_offset": 8,
+      "end_col_offset": 83,
+      "filename": "tests/ru/hse/client/TestServerlessAccountModuleData.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 153,
+      "line_range": [
+        153,
+        154
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "179         #assert\n180         assert response is not None, (\n181             f\"Response is null for withdraw with server code ({OperationResponse.code_to_error_message(exception_code)})\"\n182         )\n183         assert response.code == exception_code, (\n",
+      "col_offset": 8,
+      "end_col_offset": 9,
+      "filename": "tests/ru/hse/client/TestServerlessAccountModuleData.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 180,
+      "line_range": [
+        180,
+        181,
+        182
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "182         )\n183         assert response.code == exception_code, (\n184             f\"Response code is not equal to server code for withdraw with server code ({OperationResponse.code_to_error_message(exception_code)})\"\n185         )\n186         assert response.body is None, (\n",
+      "col_offset": 8,
+      "end_col_offset": 9,
+      "filename": "tests/ru/hse/client/TestServerlessAccountModuleData.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 183,
+      "line_range": [
+        183,
+        184,
+        185
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "185         )\n186         assert response.body is None, (\n187             f\"Withdraw result body not null for server code {OperationResponse.code_to_error_message(exception_code)}\"\n188         )\n189 \n",
+      "col_offset": 8,
+      "end_col_offset": 9,
+      "filename": "tests/ru/hse/client/TestServerlessAccountModuleData.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 186,
+      "line_range": [
+        186,
+        187,
+        188
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "200         #assert\n201         assert response is not None, (\n202             \"Response is null for getBalance on not connected account\"\n203         )\n204         assert response.code == OperationResponse.CONNECTION_ERROR, (\n",
+      "col_offset": 8,
+      "end_col_offset": 9,
+      "filename": "tests/ru/hse/client/TestServerlessAccountModuleData.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 201,
+      "line_range": [
+        201,
+        202,
+        203
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "203         )\n204         assert response.code == OperationResponse.CONNECTION_ERROR, (\n205             f\"Expected CONNECTION_ERROR but got Connection error in getBalance test\"\n206         )\n207         assert response.body is None, (\n",
+      "col_offset": 8,
+      "end_col_offset": 9,
+      "filename": "tests/ru/hse/client/TestServerlessAccountModuleData.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 204,
+      "line_range": [
+        204,
+        205,
+        206
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "206         )\n207         assert response.body is None, (\n208             \"Response data body should be None when no dataSource initialized\"\n209         )\n210 \n",
+      "col_offset": 8,
+      "end_col_offset": 9,
+      "filename": "tests/ru/hse/client/TestServerlessAccountModuleData.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 207,
+      "line_range": [
+        207,
+        208,
+        209
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "227 \n228         assert response is not None, \"Response is null for correct getBalance\"\n229         assert response.code == OperationResponse.SUCCEED, \"Response code is not succeed for correct getBalance\"\n",
+      "col_offset": 8,
+      "end_col_offset": 78,
+      "filename": "tests/ru/hse/client/TestServerlessAccountModuleData.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 228,
+      "line_range": [
+        228
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "228         assert response is not None, \"Response is null for correct getBalance\"\n229         assert response.code == OperationResponse.SUCCEED, \"Response code is not succeed for correct getBalance\"\n230         assert response.body is not None, \"Response data is null where it needs to be not null for correct getBalance\"\n",
+      "col_offset": 8,
+      "end_col_offset": 112,
+      "filename": "tests/ru/hse/client/TestServerlessAccountModuleData.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 229,
+      "line_range": [
+        229
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "229         assert response.code == OperationResponse.SUCCEED, \"Response code is not succeed for correct getBalance\"\n230         assert response.body is not None, \"Response data is null where it needs to be not null for correct getBalance\"\n231         assert isinstance(response.body, float), \"Response data have incorrect type for correct getBalance\"\n",
+      "col_offset": 8,
+      "end_col_offset": 118,
+      "filename": "tests/ru/hse/client/TestServerlessAccountModuleData.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 230,
+      "line_range": [
+        230
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "230         assert response.body is not None, \"Response data is null where it needs to be not null for correct getBalance\"\n231         assert isinstance(response.body, float), \"Response data have incorrect type for correct getBalance\"\n232         assert math.isclose(response.body, init_balance,\n",
+      "col_offset": 8,
+      "end_col_offset": 107,
+      "filename": "tests/ru/hse/client/TestServerlessAccountModuleData.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 231,
+      "line_range": [
+        231
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "231         assert isinstance(response.body, float), \"Response data have incorrect type for correct getBalance\"\n232         assert math.isclose(response.body, init_balance,\n233                             rel_tol=1e-3), \"Response data is not equal to balance according to correct getBalance\"\n234 \n",
+      "col_offset": 8,
+      "end_col_offset": 114,
+      "filename": "tests/ru/hse/client/TestServerlessAccountModuleData.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 232,
+      "line_range": [
+        232,
+        233
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "259         #assert\n260         assert response is not None, f\"Response is null for getBalance with server code {OperationResponse.code_to_error_message(exception_code)}\"\n261         assert response.code == exception_code, f\"Response code is not equal to server code for getBalance with server code ({OperationResponse.code_to_error_message(exception_code)})\"\n",
+      "col_offset": 8,
+      "end_col_offset": 146,
+      "filename": "tests/ru/hse/client/TestServerlessAccountModuleData.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 260,
+      "line_range": [
+        260
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "260         assert response is not None, f\"Response is null for getBalance with server code {OperationResponse.code_to_error_message(exception_code)}\"\n261         assert response.code == exception_code, f\"Response code is not equal to server code for getBalance with server code ({OperationResponse.code_to_error_message(exception_code)})\"\n262         assert response.body is None, f\"Response data is not null for getBalance with server code ({OperationResponse.code_to_error_message(exception_code)})\"\n",
+      "col_offset": 8,
+      "end_col_offset": 184,
+      "filename": "tests/ru/hse/client/TestServerlessAccountModuleData.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 261,
+      "line_range": [
+        261
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "261         assert response.code == exception_code, f\"Response code is not equal to server code for getBalance with server code ({OperationResponse.code_to_error_message(exception_code)})\"\n262         assert response.body is None, f\"Response data is not null for getBalance with server code ({OperationResponse.code_to_error_message(exception_code)})\"\n263 \n",
+      "col_offset": 8,
+      "end_col_offset": 158,
+      "filename": "tests/ru/hse/client/TestServerlessAccountModuleData.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 262,
+      "line_range": [
+        262
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "271         #assert\n272         assert correct_login == account.get_login(), \"account login is not equal to passed throw constructor\"\n",
+      "col_offset": 8,
+      "end_col_offset": 109,
+      "filename": "tests/ru/hse/client/TestServerlessAccountModuleData.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 272,
+      "line_range": [
+        272
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "21         correct_login = \"someLogin\"\n22         correct_password = \"somePassword\"\n23         encoded_password = AccountManager.get_encoded_password(correct_password)\n",
+      "col_offset": 27,
+      "end_col_offset": 41,
+      "filename": "tests/ru/hse/client/TestServerlessClientIntegrationAuth.py",
+      "issue_confidence": "MEDIUM",
+      "issue_cwe": {
+        "id": 259,
+        "link": "https://cwe.mitre.org/data/definitions/259.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Possible hardcoded password: 'somePassword'",
+      "line_number": 22,
+      "line_range": [
+        22
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.2/plugins/b105_hardcoded_password_string.html",
+      "test_id": "B105",
+      "test_name": "hardcoded_password_string"
+    },
+    {
+      "code": "35         #assert\n36         assert account is not None, \"Account is null after succeed login\"\n37         assert account.active_session == session_id, \"Active session incorrect after correct login\"\n",
+      "col_offset": 8,
+      "end_col_offset": 73,
+      "filename": "tests/ru/hse/client/TestServerlessClientIntegrationAuth.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 36,
+      "line_range": [
+        36
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "36         assert account is not None, \"Account is null after succeed login\"\n37         assert account.active_session == session_id, \"Active session incorrect after correct login\"\n38 \n",
+      "col_offset": 8,
+      "end_col_offset": 99,
+      "filename": "tests/ru/hse/client/TestServerlessClientIntegrationAuth.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 37,
+      "line_range": [
+        37
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "46         correct_login = \"someLogin\"\n47         correct_password = \"somePassword\"\n48         encoded_password = AccountManager.get_encoded_password(correct_password)\n",
+      "col_offset": 27,
+      "end_col_offset": 41,
+      "filename": "tests/ru/hse/client/TestServerlessClientIntegrationAuth.py",
+      "issue_confidence": "MEDIUM",
+      "issue_cwe": {
+        "id": 259,
+        "link": "https://cwe.mitre.org/data/definitions/259.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Possible hardcoded password: 'somePassword'",
+      "line_number": 47,
+      "line_range": [
+        47
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.2/plugins/b105_hardcoded_password_string.html",
+      "test_id": "B105",
+      "test_name": "hardcoded_password_string"
+    },
+    {
+      "code": "61         #assert\n62         assert excinfo.value.response.code == exception_code, \"Exception code is not relevant to server answer\"\n63 \n",
+      "col_offset": 8,
+      "end_col_offset": 111,
+      "filename": "tests/ru/hse/client/TestServerlessClientIntegrationAuth.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 62,
+      "line_range": [
+        62
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "66         correct_login = \"someLogin\"\n67         correct_password = \"somePassword\"\n68         encoded_password = AccountManager.get_encoded_password(correct_password)\n",
+      "col_offset": 27,
+      "end_col_offset": 41,
+      "filename": "tests/ru/hse/client/TestServerlessClientIntegrationAuth.py",
+      "issue_confidence": "MEDIUM",
+      "issue_cwe": {
+        "id": 259,
+        "link": "https://cwe.mitre.org/data/definitions/259.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Possible hardcoded password: 'somePassword'",
+      "line_number": 67,
+      "line_range": [
+        67
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.2/plugins/b105_hardcoded_password_string.html",
+      "test_id": "B105",
+      "test_name": "hardcoded_password_string"
+    },
+    {
+      "code": "85         #assert\n86         assert a is not None, \"Login - logout - login sequence needs to be succeed but it is not\"\n87 \n",
+      "col_offset": 8,
+      "end_col_offset": 97,
+      "filename": "tests/ru/hse/client/TestServerlessClientIntegrationAuth.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 86,
+      "line_range": [
+        86
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "90         correct_login = \"someLogin\"\n91         correct_password = \"somePassword\"\n92         encoded_password = AccountManager.get_encoded_password(correct_password)\n",
+      "col_offset": 27,
+      "end_col_offset": 41,
+      "filename": "tests/ru/hse/client/TestServerlessClientIntegrationAuth.py",
+      "issue_confidence": "MEDIUM",
+      "issue_cwe": {
+        "id": 259,
+        "link": "https://cwe.mitre.org/data/definitions/259.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Possible hardcoded password: 'somePassword'",
+      "line_number": 91,
+      "line_range": [
+        91
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.2/plugins/b105_hardcoded_password_string.html",
+      "test_id": "B105",
+      "test_name": "hardcoded_password_string"
+    },
+    {
+      "code": "110         exc = excinfo.value\n111         assert exc.response.code == OperationResponse.ALREADY_LOGGED, \"Logout failed after succeed local login\"\n112 \n",
+      "col_offset": 8,
+      "end_col_offset": 111,
+      "filename": "tests/ru/hse/client/TestServerlessClientIntegrationAuth.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 111,
+      "line_range": [
+        111
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "116         correct_login = \"someLogin\"\n117         correct_password = \"somePassword\"\n118         encoded_password = AccountManager.get_encoded_password(correct_password)\n",
+      "col_offset": 27,
+      "end_col_offset": 41,
+      "filename": "tests/ru/hse/client/TestServerlessClientIntegrationAuth.py",
+      "issue_confidence": "MEDIUM",
+      "issue_cwe": {
+        "id": 259,
+        "link": "https://cwe.mitre.org/data/definitions/259.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Possible hardcoded password: 'somePassword'",
+      "line_number": 117,
+      "line_range": [
+        117
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.2/plugins/b105_hardcoded_password_string.html",
+      "test_id": "B105",
+      "test_name": "hardcoded_password_string"
+    },
+    {
+      "code": "135         #assert\n136         assert exc is not None, \"server returned not logged logout is not resulted by non-empty exeption\"\n137         assert exc.response is not None, \"server returned not logged logout causes null response\"\n",
+      "col_offset": 8,
+      "end_col_offset": 105,
+      "filename": "tests/ru/hse/client/TestServerlessClientIntegrationAuth.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 136,
+      "line_range": [
+        136
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "136         assert exc is not None, \"server returned not logged logout is not resulted by non-empty exeption\"\n137         assert exc.response is not None, \"server returned not logged logout causes null response\"\n138         assert exc.response.code == OperationResponse.NOT_LOGGED, \"server returned not logged logout causes non NOT LOGGER return code\"\n",
+      "col_offset": 8,
+      "end_col_offset": 97,
+      "filename": "tests/ru/hse/client/TestServerlessClientIntegrationAuth.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 137,
+      "line_range": [
+        137
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "137         assert exc.response is not None, \"server returned not logged logout causes null response\"\n138         assert exc.response.code == OperationResponse.NOT_LOGGED, \"server returned not logged logout causes non NOT LOGGER return code\"\n139 \n",
+      "col_offset": 8,
+      "end_col_offset": 135,
+      "filename": "tests/ru/hse/client/TestServerlessClientIntegrationAuth.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 138,
+      "line_range": [
+        138
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "142         correct_login = \"someLogin\"\n143         correct_password = \"somePassword\"\n144         encoded_password = AccountManager.get_encoded_password(correct_password)\n",
+      "col_offset": 27,
+      "end_col_offset": 41,
+      "filename": "tests/ru/hse/client/TestServerlessClientIntegrationAuth.py",
+      "issue_confidence": "MEDIUM",
+      "issue_cwe": {
+        "id": 259,
+        "link": "https://cwe.mitre.org/data/definitions/259.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Possible hardcoded password: 'somePassword'",
+      "line_number": 143,
+      "line_range": [
+        143
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.2/plugins/b105_hardcoded_password_string.html",
+      "test_id": "B105",
+      "test_name": "hardcoded_password_string"
+    },
+    {
+      "code": "156         exc = exc_info.value\n157         assert exc is not None, \"not logged logout is not resulted by non-empty exeption\"\n158         assert exc.response is not None, \"not logged logout causes null response\"\n",
+      "col_offset": 8,
+      "end_col_offset": 89,
+      "filename": "tests/ru/hse/client/TestServerlessClientIntegrationAuth.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 157,
+      "line_range": [
+        157
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "157         assert exc is not None, \"not logged logout is not resulted by non-empty exeption\"\n158         assert exc.response is not None, \"not logged logout causes null response\"\n159         assert exc.response.code == OperationResponse.NOT_LOGGED, \"not logged logout causes non NOT LOGGER return code\"\n",
+      "col_offset": 8,
+      "end_col_offset": 81,
+      "filename": "tests/ru/hse/client/TestServerlessClientIntegrationAuth.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 158,
+      "line_range": [
+        158
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "158         assert exc.response is not None, \"not logged logout causes null response\"\n159         assert exc.response.code == OperationResponse.NOT_LOGGED, \"not logged logout causes non NOT LOGGER return code\"\n160 \n",
+      "col_offset": 8,
+      "end_col_offset": 119,
+      "filename": "tests/ru/hse/client/TestServerlessClientIntegrationAuth.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 159,
+      "line_range": [
+        159
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "163         correct_login = \"someLogin\"\n164         correct_password = \"somePassword\"\n165         encoded_password = AccountManager.get_encoded_password(correct_password)\n",
+      "col_offset": 27,
+      "end_col_offset": 41,
+      "filename": "tests/ru/hse/client/TestServerlessClientIntegrationAuth.py",
+      "issue_confidence": "MEDIUM",
+      "issue_cwe": {
+        "id": 259,
+        "link": "https://cwe.mitre.org/data/definitions/259.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Possible hardcoded password: 'somePassword'",
+      "line_number": 164,
+      "line_range": [
+        164
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.2/plugins/b105_hardcoded_password_string.html",
+      "test_id": "B105",
+      "test_name": "hardcoded_password_string"
+    },
+    {
+      "code": "179         # assert\n180         assert result is True, \"Logout not succeed but it tends to be so\"\n181 \n",
+      "col_offset": 8,
+      "end_col_offset": 73,
+      "filename": "tests/ru/hse/client/TestServerlessClientIntegrationAuth.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 180,
+      "line_range": [
+        180
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "188         correct_login = \"someLogin\"\n189         correct_password = \"somePassword\"\n190         encoded_password = AccountManager.get_encoded_password(correct_password)\n",
+      "col_offset": 27,
+      "end_col_offset": 41,
+      "filename": "tests/ru/hse/client/TestServerlessClientIntegrationAuth.py",
+      "issue_confidence": "MEDIUM",
+      "issue_cwe": {
+        "id": 259,
+        "link": "https://cwe.mitre.org/data/definitions/259.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Possible hardcoded password: 'somePassword'",
+      "line_number": 189,
+      "line_range": [
+        189
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.2/plugins/b105_hardcoded_password_string.html",
+      "test_id": "B105",
+      "test_name": "hardcoded_password_string"
+    },
+    {
+      "code": "206         exc = exc_info.value\n207         assert exc.response is not None, \"Exception responce object is null after incorrect login\"\n208         assert exc.response.code == exception_code, \"Exception code is not relevant to server answer\"\n",
+      "col_offset": 8,
+      "end_col_offset": 98,
+      "filename": "tests/ru/hse/client/TestServerlessClientIntegrationAuth.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 207,
+      "line_range": [
+        207
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "207         assert exc.response is not None, \"Exception responce object is null after incorrect login\"\n208         assert exc.response.code == exception_code, \"Exception code is not relevant to server answer\"\n209 \n",
+      "col_offset": 8,
+      "end_col_offset": 101,
+      "filename": "tests/ru/hse/client/TestServerlessClientIntegrationAuth.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 208,
+      "line_range": [
+        208
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "212         correct_login = \"someLogin\"\n213         correct_password = \"somePassword\"\n214         encoded_password = AccountManager.get_encoded_password(correct_password)  # \u041f\u0440\u0435\u0434\u043f\u043e\u043b\u043e\u0436\u0438\u043c, \u0447\u0442\u043e \u043c\u0435\u0442\u043e\u0434 get_encoded_password \u0438\u043c\u0438\u0442\u0438\u0440\u043e\u0432\u0430\u043d \u0438\u043b\u0438 \u0441\u0443\u0449\u0435\u0441\u0442\u0432\u0443\u0435\u0442 \u0432 \u043a\u043b\u0430\u0441\u0441\u0435 (\u0438\u0441\u043f\u043e\u043b\u044c\u0437\u0443\u0435\u0442\u0441\u044f \u043a\u0430\u043a \u0435\u0441\u0442\u044c)\n",
+      "col_offset": 27,
+      "end_col_offset": 41,
+      "filename": "tests/ru/hse/client/TestServerlessClientIntegrationAuth.py",
+      "issue_confidence": "MEDIUM",
+      "issue_cwe": {
+        "id": 259,
+        "link": "https://cwe.mitre.org/data/definitions/259.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Possible hardcoded password: 'somePassword'",
+      "line_number": 213,
+      "line_range": [
+        213
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.2/plugins/b105_hardcoded_password_string.html",
+      "test_id": "B105",
+      "test_name": "hardcoded_password_string"
+    },
+    {
+      "code": "235         #assert\n236         assert exc is not None, \"second attempt logout is not resulted by non-empty exeption\"\n237         assert exc.response is not None, \"second attempt logout causes null response\"\n",
+      "col_offset": 8,
+      "end_col_offset": 93,
+      "filename": "tests/ru/hse/client/TestServerlessClientIntegrationAuth.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 236,
+      "line_range": [
+        236
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "236         assert exc is not None, \"second attempt logout is not resulted by non-empty exeption\"\n237         assert exc.response is not None, \"second attempt logout causes null response\"\n238         assert exc.response.code == OperationResponse.NOT_LOGGED, \"second attempt logout causes non NOT LOGGER return code\"\n",
+      "col_offset": 8,
+      "end_col_offset": 85,
+      "filename": "tests/ru/hse/client/TestServerlessClientIntegrationAuth.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 237,
+      "line_range": [
+        237
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "237         assert exc.response is not None, \"second attempt logout causes null response\"\n238         assert exc.response.code == OperationResponse.NOT_LOGGED, \"second attempt logout causes non NOT LOGGER return code\"\n",
+      "col_offset": 8,
+      "end_col_offset": 123,
+      "filename": "tests/ru/hse/client/TestServerlessClientIntegrationAuth.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 238,
+      "line_range": [
+        238
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "20         correct_login = \"someLogin\"\n21         correct_password = \"somePassword\"\n22         encoded_password = AccountManager.get_encoded_password(correct_password)\n",
+      "col_offset": 27,
+      "end_col_offset": 41,
+      "filename": "tests/ru/hse/client/TestServerlessClientIntegrationData.py",
+      "issue_confidence": "MEDIUM",
+      "issue_cwe": {
+        "id": 259,
+        "link": "https://cwe.mitre.org/data/definitions/259.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Possible hardcoded password: 'somePassword'",
+      "line_number": 21,
+      "line_range": [
+        21
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.2/plugins/b105_hardcoded_password_string.html",
+      "test_id": "B105",
+      "test_name": "hardcoded_password_string"
+    },
+    {
+      "code": "37         #assert (\u0441\u043e\u0445\u0440\u0430\u043d\u044f\u0435\u043c \u043e\u0440\u0438\u0433\u0438\u043d\u0430\u043b\u044c\u043d\u044b\u0439 \u0442\u0435\u043a\u0441\u0442)\n38         assert start_balance == ret_balance, \"Start balance not equal to expected one\"\n39 \n",
+      "col_offset": 8,
+      "end_col_offset": 86,
+      "filename": "tests/ru/hse/client/TestServerlessClientIntegrationData.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 38,
+      "line_range": [
+        38
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "42         correct_login = \"someLogin\"\n43         correct_password = \"somePassword\"\n44         encoded_password = AccountManager.get_encoded_password(correct_password)\n",
+      "col_offset": 27,
+      "end_col_offset": 41,
+      "filename": "tests/ru/hse/client/TestServerlessClientIntegrationData.py",
+      "issue_confidence": "MEDIUM",
+      "issue_cwe": {
+        "id": 259,
+        "link": "https://cwe.mitre.org/data/definitions/259.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Possible hardcoded password: 'somePassword'",
+      "line_number": 43,
+      "line_range": [
+        43
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.2/plugins/b105_hardcoded_password_string.html",
+      "test_id": "B105",
+      "test_name": "hardcoded_password_string"
+    },
+    {
+      "code": "65         #assert (\u0441\u043e\u0445\u0440\u0430\u043d\u044f\u0435\u043c \u043e\u0440\u0438\u0433\u0438\u043d\u0430\u043b\u044c\u043d\u044b\u0439 \u0442\u0435\u043a\u0441\u0442)\n66         assert exc.response is not None, \"Exception responce is null during incorrect getBalance\"\n67         assert exc.response.code == OperationResponse.NOT_LOGGED, \"Exception code is not relevant to server answer during incorrect getBalance\"\n",
+      "col_offset": 8,
+      "end_col_offset": 97,
+      "filename": "tests/ru/hse/client/TestServerlessClientIntegrationData.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 66,
+      "line_range": [
+        66
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "66         assert exc.response is not None, \"Exception responce is null during incorrect getBalance\"\n67         assert exc.response.code == OperationResponse.NOT_LOGGED, \"Exception code is not relevant to server answer during incorrect getBalance\"\n68 \n",
+      "col_offset": 8,
+      "end_col_offset": 143,
+      "filename": "tests/ru/hse/client/TestServerlessClientIntegrationData.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 67,
+      "line_range": [
+        67
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "76         correct_login = \"someLogin\"\n77         correct_password = \"somePassword\"\n78         encoded_password = AccountManager.get_encoded_password(correct_password)\n",
+      "col_offset": 27,
+      "end_col_offset": 41,
+      "filename": "tests/ru/hse/client/TestServerlessClientIntegrationData.py",
+      "issue_confidence": "MEDIUM",
+      "issue_cwe": {
+        "id": 259,
+        "link": "https://cwe.mitre.org/data/definitions/259.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Possible hardcoded password: 'somePassword'",
+      "line_number": 77,
+      "line_range": [
+        77
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.2/plugins/b105_hardcoded_password_string.html",
+      "test_id": "B105",
+      "test_name": "hardcoded_password_string"
+    },
+    {
+      "code": "99             exception_code)  # \u0441\u043e\u0445\u0440\u0430\u043d\u044f\u0435\u043c \u043e\u0440\u0438\u0433\u0438\u043d\u0430\u043b\u044c\u043d\u043e\u0435 \u0438\u043c\u044f \u043c\u0435\u0442\u043e\u0434\u0430 codeToErrorMessage \u043a\u0430\u043a \u0435\u0441\u0442\u044c\n100         assert exc.response is not None, f\"Exception responce is null during exceptio({error_message}) on getBalance\"\n101         assert exc.response.code == exception_code, f\"Exception code is not relevant to server answer during exceptio({error_message}) on getBalance\"\n",
+      "col_offset": 8,
+      "end_col_offset": 117,
+      "filename": "tests/ru/hse/client/TestServerlessClientIntegrationData.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 100,
+      "line_range": [
+        100
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "100         assert exc.response is not None, f\"Exception responce is null during exceptio({error_message}) on getBalance\"\n101         assert exc.response.code == exception_code, f\"Exception code is not relevant to server answer during exceptio({error_message}) on getBalance\"\n102 \n",
+      "col_offset": 8,
+      "end_col_offset": 149,
+      "filename": "tests/ru/hse/client/TestServerlessClientIntegrationData.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 101,
+      "line_range": [
+        101
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "105         correct_login = \"someLogin\"\n106         correct_password = \"somePassword\"\n107         encoded_password = AccountManager.get_encoded_password(correct_password)\n",
+      "col_offset": 27,
+      "end_col_offset": 41,
+      "filename": "tests/ru/hse/client/TestServerlessClientIntegrationData.py",
+      "issue_confidence": "MEDIUM",
+      "issue_cwe": {
+        "id": 259,
+        "link": "https://cwe.mitre.org/data/definitions/259.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Possible hardcoded password: 'somePassword'",
+      "line_number": 106,
+      "line_range": [
+        106
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.2/plugins/b105_hardcoded_password_string.html",
+      "test_id": "B105",
+      "test_name": "hardcoded_password_string"
+    },
+    {
+      "code": "122         #assert\n123         assert ret_balance == delta_correct_deposit, \"returned balance after correct deposit not equal to expected one\"\n124 \n",
+      "col_offset": 8,
+      "end_col_offset": 119,
+      "filename": "tests/ru/hse/client/TestServerlessClientIntegrationData.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 123,
+      "line_range": [
+        123
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "127         correct_login = \"someLogin\"\n128         correct_password = \"somePassword\"\n129         encoded_password = AccountManager.get_encoded_password(correct_password)\n",
+      "col_offset": 27,
+      "end_col_offset": 41,
+      "filename": "tests/ru/hse/client/TestServerlessClientIntegrationData.py",
+      "issue_confidence": "MEDIUM",
+      "issue_cwe": {
+        "id": 259,
+        "link": "https://cwe.mitre.org/data/definitions/259.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Possible hardcoded password: 'somePassword'",
+      "line_number": 128,
+      "line_range": [
+        128
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.2/plugins/b105_hardcoded_password_string.html",
+      "test_id": "B105",
+      "test_name": "hardcoded_password_string"
+    },
+    {
+      "code": "146         #assert\n147         assert ret_balance == delta_correct_deposit, \"getBalance after correct deposit not equal to expected one\"\n148 \n",
+      "col_offset": 8,
+      "end_col_offset": 113,
+      "filename": "tests/ru/hse/client/TestServerlessClientIntegrationData.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 147,
+      "line_range": [
+        147
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "151         correct_login = \"someLogin\"\n152         correct_password = \"somePassword\"\n153         encoded_password = AccountManager.get_encoded_password(correct_password)\n",
+      "col_offset": 27,
+      "end_col_offset": 41,
+      "filename": "tests/ru/hse/client/TestServerlessClientIntegrationData.py",
+      "issue_confidence": "MEDIUM",
+      "issue_cwe": {
+        "id": 259,
+        "link": "https://cwe.mitre.org/data/definitions/259.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Possible hardcoded password: 'somePassword'",
+      "line_number": 152,
+      "line_range": [
+        152
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.2/plugins/b105_hardcoded_password_string.html",
+      "test_id": "B105",
+      "test_name": "hardcoded_password_string"
+    },
+    {
+      "code": "175         #assert\n176         assert exc.response is not None, \"Exception responce is null for exception on incorrect deposit\"\n177         assert exc.response.code == OperationResponse.NOT_LOGGED, (\n",
+      "col_offset": 8,
+      "end_col_offset": 104,
+      "filename": "tests/ru/hse/client/TestServerlessClientIntegrationData.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 176,
+      "line_range": [
+        176
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "176         assert exc.response is not None, \"Exception responce is null for exception on incorrect deposit\"\n177         assert exc.response.code == OperationResponse.NOT_LOGGED, (\n178             \"Exception code is not relevant to server answer for exception on incorrect deposit\")\n179 \n",
+      "col_offset": 8,
+      "end_col_offset": 97,
+      "filename": "tests/ru/hse/client/TestServerlessClientIntegrationData.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 177,
+      "line_range": [
+        177,
+        178
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "182         correct_login = \"someLogin\"\n183         correct_password = \"somePassword\"\n184         encoded_password = AccountManager.get_encoded_password(correct_password)\n",
+      "col_offset": 27,
+      "end_col_offset": 41,
+      "filename": "tests/ru/hse/client/TestServerlessClientIntegrationData.py",
+      "issue_confidence": "MEDIUM",
+      "issue_cwe": {
+        "id": 259,
+        "link": "https://cwe.mitre.org/data/definitions/259.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Possible hardcoded password: 'somePassword'",
+      "line_number": 183,
+      "line_range": [
+        183
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.2/plugins/b105_hardcoded_password_string.html",
+      "test_id": "B105",
+      "test_name": "hardcoded_password_string"
+    },
+    {
+      "code": "211         # assert\n212         assert start_balance == balance_after, \"After not logged deposit balance was changed\"\n213 \n",
+      "col_offset": 8,
+      "end_col_offset": 93,
+      "filename": "tests/ru/hse/client/TestServerlessClientIntegrationData.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 212,
+      "line_range": [
+        212
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "221         correct_login = \"someLogin\"\n222         correct_password = \"somePassword\"\n223         encoded_password = AccountManager.get_encoded_password(correct_password)\n",
+      "col_offset": 27,
+      "end_col_offset": 41,
+      "filename": "tests/ru/hse/client/TestServerlessClientIntegrationData.py",
+      "issue_confidence": "MEDIUM",
+      "issue_cwe": {
+        "id": 259,
+        "link": "https://cwe.mitre.org/data/definitions/259.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Possible hardcoded password: 'somePassword'",
+      "line_number": 222,
+      "line_range": [
+        222
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.2/plugins/b105_hardcoded_password_string.html",
+      "test_id": "B105",
+      "test_name": "hardcoded_password_string"
+    },
+    {
+      "code": "241         # assert\n242         assert exception_code == exc.response.code, \"Exception code is not relevant to server answer\"\n243 \n",
+      "col_offset": 8,
+      "end_col_offset": 101,
+      "filename": "tests/ru/hse/client/TestServerlessClientIntegrationData.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 242,
+      "line_range": [
+        242
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "251         correct_login = \"someLogin\"\n252         correct_password = \"somePassword\"\n253         encoded_password = AccountManager.get_encoded_password(correct_password)\n",
+      "col_offset": 27,
+      "end_col_offset": 41,
+      "filename": "tests/ru/hse/client/TestServerlessClientIntegrationData.py",
+      "issue_confidence": "MEDIUM",
+      "issue_cwe": {
+        "id": 259,
+        "link": "https://cwe.mitre.org/data/definitions/259.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Possible hardcoded password: 'somePassword'",
+      "line_number": 252,
+      "line_range": [
+        252
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.2/plugins/b105_hardcoded_password_string.html",
+      "test_id": "B105",
+      "test_name": "hardcoded_password_string"
+    },
+    {
+      "code": "280         # assert\n281         assert start_balance == balance_after_deposit, \"After unsucceed not logged deposit balance was changed\"\n282 \n",
+      "col_offset": 8,
+      "end_col_offset": 111,
+      "filename": "tests/ru/hse/client/TestServerlessClientIntegrationData.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 281,
+      "line_range": [
+        281
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "285         correct_login = \"someLogin\"\n286         correct_password = \"somePassword\"\n287         session_id = 1\n",
+      "col_offset": 27,
+      "end_col_offset": 41,
+      "filename": "tests/ru/hse/client/TestServerlessClientIntegrationData.py",
+      "issue_confidence": "MEDIUM",
+      "issue_cwe": {
+        "id": 259,
+        "link": "https://cwe.mitre.org/data/definitions/259.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Possible hardcoded password: 'somePassword'",
+      "line_number": 286,
+      "line_range": [
+        286
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.2/plugins/b105_hardcoded_password_string.html",
+      "test_id": "B105",
+      "test_name": "hardcoded_password_string"
+    },
+    {
+      "code": "305         # assert\n306         assert exception.response is not None, \"Response is null for no-money call of withdraw\"\n307         assert exception.response.code == OperationResponse.NO_MONEY, \"Return code is not NO MONEY for no-money call of withdraw\"\n",
+      "col_offset": 8,
+      "end_col_offset": 95,
+      "filename": "tests/ru/hse/client/TestServerlessClientIntegrationData.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 306,
+      "line_range": [
+        306
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "306         assert exception.response is not None, \"Response is null for no-money call of withdraw\"\n307         assert exception.response.code == OperationResponse.NO_MONEY, \"Return code is not NO MONEY for no-money call of withdraw\"\n308         assert exception.response.body == initial_balance, \"Response body does not contain initial balance for no-money call of withdraw\"\n",
+      "col_offset": 8,
+      "end_col_offset": 129,
+      "filename": "tests/ru/hse/client/TestServerlessClientIntegrationData.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 307,
+      "line_range": [
+        307
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "307         assert exception.response.code == OperationResponse.NO_MONEY, \"Return code is not NO MONEY for no-money call of withdraw\"\n308         assert exception.response.body == initial_balance, \"Response body does not contain initial balance for no-money call of withdraw\"\n309 \n",
+      "col_offset": 8,
+      "end_col_offset": 137,
+      "filename": "tests/ru/hse/client/TestServerlessClientIntegrationData.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 308,
+      "line_range": [
+        308
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "312         correct_login = \"someLogin\"\n313         correct_password = \"somePassword\"\n314         session_id = 1\n",
+      "col_offset": 27,
+      "end_col_offset": 41,
+      "filename": "tests/ru/hse/client/TestServerlessClientIntegrationData.py",
+      "issue_confidence": "MEDIUM",
+      "issue_cwe": {
+        "id": 259,
+        "link": "https://cwe.mitre.org/data/definitions/259.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Possible hardcoded password: 'somePassword'",
+      "line_number": 313,
+      "line_range": [
+        313
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.2/plugins/b105_hardcoded_password_string.html",
+      "test_id": "B105",
+      "test_name": "hardcoded_password_string"
+    },
+    {
+      "code": "332         # assert\n333         assert actual_balance == deposit_amount - withdraw_amount, \"Incorrect balance after successful withdraw\"\n334 \n",
+      "col_offset": 8,
+      "end_col_offset": 112,
+      "filename": "tests/ru/hse/client/TestServerlessClientIntegrationData.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 333,
+      "line_range": [
+        333
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "337         correct_login = \"someLogin\"\n338         correct_password = \"somePassword\"\n339         encoded_password = AccountManager.get_encoded_password(\n",
+      "col_offset": 27,
+      "end_col_offset": 41,
+      "filename": "tests/ru/hse/client/TestServerlessClientIntegrationData.py",
+      "issue_confidence": "MEDIUM",
+      "issue_cwe": {
+        "id": 259,
+        "link": "https://cwe.mitre.org/data/definitions/259.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Possible hardcoded password: 'somePassword'",
+      "line_number": 338,
+      "line_range": [
+        338
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.2/plugins/b105_hardcoded_password_string.html",
+      "test_id": "B105",
+      "test_name": "hardcoded_password_string"
+    },
+    {
+      "code": "363         #assert (\u0441\u043e\u0445\u0440\u0430\u043d\u0451\u043d \u043e\u0440\u0438\u0433\u0438\u043d\u0430\u043b\u044c\u043d\u044b\u0439 assert-\u0442\u0435\u043a\u0441\u0442)\n364         assert ret_balance == (\n365                     delta_deposit - delta_withdraw), \"getBalance after correct withdraw not equal to expected one\"\n366 \n",
+      "col_offset": 8,
+      "end_col_offset": 114,
+      "filename": "tests/ru/hse/client/TestServerlessClientIntegrationData.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 364,
+      "line_range": [
+        364,
+        365
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "369         correct_login = \"someLogin\"\n370         correct_password = \"somePassword\"\n371         encoded_password = AccountManager.get_encoded_password(correct_password)\n",
+      "col_offset": 27,
+      "end_col_offset": 41,
+      "filename": "tests/ru/hse/client/TestServerlessClientIntegrationData.py",
+      "issue_confidence": "MEDIUM",
+      "issue_cwe": {
+        "id": 259,
+        "link": "https://cwe.mitre.org/data/definitions/259.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Possible hardcoded password: 'somePassword'",
+      "line_number": 370,
+      "line_range": [
+        370
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.2/plugins/b105_hardcoded_password_string.html",
+      "test_id": "B105",
+      "test_name": "hardcoded_password_string"
+    },
+    {
+      "code": "391         #assert\n392         assert exc.response is not None, \"Exception responce is null after exception(\\\"+OperationResponse.codeToErrorMessage(OperationResponse.NOT_LOGGED)+\\\") for withdraw\"\n393         assert exc.response.code == OperationResponse.NOT_LOGGED, \\\n",
+      "col_offset": 8,
+      "end_col_offset": 172,
+      "filename": "tests/ru/hse/client/TestServerlessClientIntegrationData.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 392,
+      "line_range": [
+        392
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "392         assert exc.response is not None, \"Exception responce is null after exception(\\\"+OperationResponse.codeToErrorMessage(OperationResponse.NOT_LOGGED)+\\\") for withdraw\"\n393         assert exc.response.code == OperationResponse.NOT_LOGGED, \\\n394             \"Exception code is not relevant to server answer after exception(\\\"+OperationResponse.codeToErrorMessage(OperationResponse.NOT_LOGGED)+\\\") for withdraw\"\n395 \n",
+      "col_offset": 8,
+      "end_col_offset": 164,
+      "filename": "tests/ru/hse/client/TestServerlessClientIntegrationData.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 393,
+      "line_range": [
+        393,
+        394
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "398         correct_login = \"someLogin\"\n399         correct_password = \"somePassword\"\n400         encoded_password = AccountManager.get_encoded_password(correct_password)\n",
+      "col_offset": 27,
+      "end_col_offset": 41,
+      "filename": "tests/ru/hse/client/TestServerlessClientIntegrationData.py",
+      "issue_confidence": "MEDIUM",
+      "issue_cwe": {
+        "id": 259,
+        "link": "https://cwe.mitre.org/data/definitions/259.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Possible hardcoded password: 'somePassword'",
+      "line_number": 399,
+      "line_range": [
+        399
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.2/plugins/b105_hardcoded_password_string.html",
+      "test_id": "B105",
+      "test_name": "hardcoded_password_string"
+    },
+    {
+      "code": "425         #assert\n426         assert balance_after == start_balance, \"After not logged withdraw balance was changed\"\n427 \n",
+      "col_offset": 8,
+      "end_col_offset": 94,
+      "filename": "tests/ru/hse/client/TestServerlessClientIntegrationData.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 426,
+      "line_range": [
+        426
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "435         correct_login = \"someLogin\"\n436         correct_password = \"somePassword\"\n437         encoded_password = AccountManager.get_encoded_password(correct_password)\n",
+      "col_offset": 27,
+      "end_col_offset": 41,
+      "filename": "tests/ru/hse/client/TestServerlessClientIntegrationData.py",
+      "issue_confidence": "MEDIUM",
+      "issue_cwe": {
+        "id": 259,
+        "link": "https://cwe.mitre.org/data/definitions/259.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Possible hardcoded password: 'somePassword'",
+      "line_number": 436,
+      "line_range": [
+        436
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.2/plugins/b105_hardcoded_password_string.html",
+      "test_id": "B105",
+      "test_name": "hardcoded_password_string"
+    },
+    {
+      "code": "456         # assert\n457         assert exc.response is not None, \\\n458             f\"Exception response is null for withdraw after server code({OperationResponse.code_to_error_message(exception_code)})\"\n459         assert exc.response.code == exception_code, \\\n",
+      "col_offset": 8,
+      "end_col_offset": 131,
+      "filename": "tests/ru/hse/client/TestServerlessClientIntegrationData.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 457,
+      "line_range": [
+        457,
+        458
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "458             f\"Exception response is null for withdraw after server code({OperationResponse.code_to_error_message(exception_code)})\"\n459         assert exc.response.code == exception_code, \\\n460             f\"Exception code is not relevant to server answer for withdraw after server code({OperationResponse.code_to_error_message(exception_code)})\"\n461 \n",
+      "col_offset": 8,
+      "end_col_offset": 152,
+      "filename": "tests/ru/hse/client/TestServerlessClientIntegrationData.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 459,
+      "line_range": [
+        459,
+        460
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "469         correct_login = \"someLogin\"\n470         correct_password = \"somePassword\"\n471         encoded_password = AccountManager.get_encoded_password(correct_password)\n",
+      "col_offset": 27,
+      "end_col_offset": 41,
+      "filename": "tests/ru/hse/client/TestServerlessClientIntegrationData.py",
+      "issue_confidence": "MEDIUM",
+      "issue_cwe": {
+        "id": 259,
+        "link": "https://cwe.mitre.org/data/definitions/259.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Possible hardcoded password: 'somePassword'",
+      "line_number": 470,
+      "line_range": [
+        470
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.2/plugins/b105_hardcoded_password_string.html",
+      "test_id": "B105",
+      "test_name": "hardcoded_password_string"
+    },
+    {
+      "code": "498         # assert\n499         assert balance_after_withdraw == start_balance, \\\n500             \"After not logged withdraw the balance was changed\"\n",
+      "col_offset": 8,
+      "end_col_offset": 63,
+      "filename": "tests/ru/hse/client/TestServerlessClientIntegrationData.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 499,
+      "line_range": [
+        499,
+        500
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    }
+  ]
+}

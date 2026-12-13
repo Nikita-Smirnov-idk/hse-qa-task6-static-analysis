@@ -1,0 +1,6 @@
+$ black --check --diff src tests scripts vulture_whitelist.py tests_vulture_whitelist.py
+
+All done! ✨ 🍰 ✨
+21 files would be left unchanged.
+
+exit_code=0

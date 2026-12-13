@@ -1,0 +1,6 @@
+$ pyrefly check
+
+ INFO Checking project configured at `/private/tmp/qa_hw6_solution/pyrefly.toml`
+ INFO 0 errors
+
+exit_code=0

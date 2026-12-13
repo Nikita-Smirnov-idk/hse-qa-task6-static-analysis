@@ -1,0 +1,4 @@
+$ flake8 src --select=CCR001 --max-cognitive-complexity=7
+
+
+exit_code=0

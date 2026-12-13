@@ -1,0 +1,94 @@
+[
+  {
+    "step": "01-black",
+    "command": [
+      "black",
+      "--check",
+      "--diff",
+      "src",
+      "tests"
+    ],
+    "exit_code": 1,
+    "log": "01-black.txt"
+  },
+  {
+    "step": "02-flake8",
+    "command": [
+      "flake8",
+      "src",
+      "--extend-ignore=CCR001"
+    ],
+    "exit_code": 1,
+    "log": "02-flake8.txt"
+  },
+  {
+    "step": "03-complexity",
+    "command": [
+      "flake8",
+      "src",
+      "--select=CCR001",
+      "--max-cognitive-complexity=7"
+    ],
+    "exit_code": 1,
+    "log": "03-complexity.txt"
+  },
+  {
+    "step": "04-pyrefly",
+    "command": [
+      "pyrefly",
+      "check"
+    ],
+    "exit_code": 1,
+    "log": "04-pyrefly.txt"
+  },
+  {
+    "step": "05-vulture",
+    "command": [
+      "vulture",
+      "src"
+    ],
+    "exit_code": 3,
+    "log": "05-vulture.txt"
+  },
+  {
+    "step": "06-bandit",
+    "command": [
+      "bandit",
+      "-r",
+      "src"
+    ],
+    "exit_code": 1,
+    "log": "06-bandit.txt"
+  },
+  {
+    "step": "07-pytest",
+    "command": [
+      "python",
+      "-m",
+      "pytest",
+      "-q"
+    ],
+    "exit_code": 2,
+    "log": "07-pytest.txt"
+  },
+  {
+    "step": "08-vulture-tests",
+    "command": [
+      "vulture",
+      "src",
+      "tests"
+    ],
+    "exit_code": 3,
+    "log": "08-vulture-tests.txt"
+  },
+  {
+    "step": "09-bandit-tests",
+    "command": [
+      "bandit",
+      "-r",
+      "tests"
+    ],
+    "exit_code": 1,
+    "log": "09-bandit-tests.txt"
+  }
+]

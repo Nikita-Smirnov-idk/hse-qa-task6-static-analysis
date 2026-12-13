@@ -1,0 +1,4 @@
+$ vulture src vulture_whitelist.py
+
+
+exit_code=0

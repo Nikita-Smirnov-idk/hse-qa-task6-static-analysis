@@ -1,0 +1,42 @@
+name: Static analysis and tests
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  static-analysis:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      NO_PROXY: localhost,127.0.0.1,::1
+      no_proxy: localhost,127.0.0.1,::1
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Install dependencies
+        run: python -m pip install -r requirements.lock
+      - name: Run ordered checks and tests
+        run: python scripts/run_checks.py
+      - name: Publish job summary
+        if: always()
+        run: |
+          if [ -f reports/latest/factual.md ]; then
+            cat reports/latest/factual.md >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - name: Upload factual report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: static-analysis-report
+          path: reports/latest/
+          if-no-files-found: error
