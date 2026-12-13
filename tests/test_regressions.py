@@ -64,6 +64,38 @@ def test_empty_password_encoding_keeps_no_value_result():
     assert AccountManager.get_encoded_password("") is None
 
 
+@pytest.mark.parametrize("auth_method", ["register", "login"])
+@pytest.mark.parametrize(
+    "money_method,arguments",
+    [("deposit", (10.0,)), ("withdraw", (10.0,)), ("get_balance", ())],
+)
+def test_zero_session_supports_money_operations_and_logout(
+    auth_method, money_method, arguments
+):
+    auth = mock.create_autospec(IAuthorizationSource)
+    storage = mock.create_autospec(IAccountDataSource)
+    getattr(auth, auth_method).return_value = OperationResponse(
+        OperationResponse.SUCCEED, 0
+    )
+    auth.logout.return_value = OperationResponse.SUCCEED_RESPONSE
+    getattr(storage, money_method).return_value = OperationResponse(
+        OperationResponse.SUCCEED, 25.0
+    )
+    manager = AccountManager(auth, storage)
+
+    account = getattr(manager, auth_method)("user", "secret")
+
+    assert account is not None
+    assert account.active_session == 0
+    response = getattr(account, money_method)(*arguments)
+    assert response.code == OperationResponse.SUCCEED
+    assert response.body == 25.0
+    getattr(storage, money_method).assert_called_once_with("user", 0, *arguments)
+    assert manager.logout(account) is True
+    auth.logout.assert_called_once_with("user", 0)
+    assert manager.get_exceptions() == []
+
+
 @pytest.mark.parametrize("method", ["register", "login"])
 @pytest.mark.parametrize("body", [None, "7", 7.0])
 def test_authentication_rejects_non_integer_sessions(method, body):

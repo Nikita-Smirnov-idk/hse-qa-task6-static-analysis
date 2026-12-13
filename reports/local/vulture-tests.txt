@@ -1,4 +1,0 @@
-$ vulture src tests vulture_whitelist.py tests_vulture_whitelist.py
-
-
-exit_code=0

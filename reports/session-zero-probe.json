@@ -1,0 +1,29 @@
+[
+  {
+    "route": "/register",
+    "payload": {
+      "login": "session_zero_probe",
+      "password": "encoded_probe"
+    },
+    "status": 200,
+    "response": "0|2|rO0ABXNyAA5qYXZhLmxhbmcuTG9uZzuL5JDMjyPfAgABSgAFdmFsdWV4cgAQamF2YS5sYW5nLk51bWJlcoaslR0LlOCLAgAAeHAAAAAAAAAAAA=="
+  },
+  {
+    "route": "/account/balance",
+    "payload": {
+      "login": "session_zero_probe",
+      "session": 0
+    },
+    "status": 200,
+    "response": "0|2|rO0ABXNyABBqYXZhLmxhbmcuRG91YmxlgLPCSilr+wQCAAFEAAV2YWx1ZXhyABBqYXZhLmxhbmcuTnVtYmVyhqyVHQuU4IsCAAB4cAAAAAAAAAAA"
+  },
+  {
+    "route": "/account/logout",
+    "payload": {
+      "login": "session_zero_probe",
+      "session": 0
+    },
+    "status": 200,
+    "response": "0"
+  }
+]

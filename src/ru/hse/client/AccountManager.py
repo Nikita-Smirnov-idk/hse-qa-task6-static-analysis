@@ -124,7 +124,7 @@ class AccountManager:
         response = self.server_auth_data.register(login, password)
         if response.code == OperationResponse.SUCCEED:
             answer = response.body
-            if answer and isinstance(answer, int):
+            if isinstance(answer, int):
                 return self._session_response(login, answer)
         elif response.code in (
             OperationResponse.CONNECTION_ERROR,
@@ -163,7 +163,7 @@ class AccountManager:
         if self.server_auth_data is None:
             return OperationResponse.CONNECTION_ERROR_RESPONSE
         session = account.get_active_session()
-        if not session:
+        if session is None:
             return OperationResponse(OperationResponse.NOT_LOGGED)
         response = self.server_auth_data.logout(account.get_login(), session)
         if response.code in (

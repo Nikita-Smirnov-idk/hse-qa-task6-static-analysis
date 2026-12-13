@@ -12,7 +12,7 @@
       "tests_vulture_whitelist.py"
     ],
     "exit_code": 0,
-    "elapsed_seconds": 0.6624120000051335
+    "elapsed_seconds": 0.9420228749804664
   },
   {
     "step": "02-flake8",
@@ -22,7 +22,7 @@
       "--extend-ignore=CCR001"
     ],
     "exit_code": 0,
-    "elapsed_seconds": 0.31812137499218807
+    "elapsed_seconds": 0.3386109170096461
   },
   {
     "step": "03-cognitive-complexity",
@@ -33,7 +33,7 @@
       "--max-cognitive-complexity=7"
     ],
     "exit_code": 0,
-    "elapsed_seconds": 0.436450707988115
+    "elapsed_seconds": 0.3065580419788603
   },
   {
     "step": "04-pyrefly",
@@ -42,7 +42,7 @@
       "check"
     ],
     "exit_code": 0,
-    "elapsed_seconds": 0.3197039579972625
+    "elapsed_seconds": 0.25667533301748335
   },
   {
     "step": "05-vulture",
@@ -52,7 +52,7 @@
       "vulture_whitelist.py"
     ],
     "exit_code": 0,
-    "elapsed_seconds": 0.07503979199100286
+    "elapsed_seconds": 0.06402199997683056
   },
   {
     "step": "06-bandit",
@@ -62,7 +62,7 @@
       "src"
     ],
     "exit_code": 0,
-    "elapsed_seconds": 0.21005358299589716
+    "elapsed_seconds": 0.17072879199986346
   },
   {
     "step": "07-pytest",
@@ -73,7 +73,7 @@
       "-q"
     ],
     "exit_code": 0,
-    "elapsed_seconds": 6.67610479099676
+    "elapsed_seconds": 6.606034208991332
   },
   {
     "step": "08-vulture-tests",
@@ -85,7 +85,7 @@
       "tests_vulture_whitelist.py"
     ],
     "exit_code": 0,
-    "elapsed_seconds": 0.10227208299329504
+    "elapsed_seconds": 0.10232779101352207
   },
   {
     "step": "09-bandit-tests",
@@ -94,6 +94,6 @@
       "scripts/check_test_findings.py"
     ],
     "exit_code": 0,
-    "elapsed_seconds": 0.28473754198057577
+    "elapsed_seconds": 0.28884420898975804
   }
 ]

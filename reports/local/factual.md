@@ -1,6 +1,6 @@
 # Фактический отчёт
 
-Начало UTC: 2026-12-13T12:22:22.840647+00:00
+Начало UTC: 2026-12-13T12:29:55.851922+00:00
 
 Python: 3.12.14 (main, Aug 25 2026, 13:50:33) [Clang 22.1.3 ]
 
@@ -8,7 +8,7 @@ Python: 3.12.14 (main, Aug 25 2026, 13:50:33) [Clang 22.1.3 ]
 
 Команда: `black --check --diff src tests scripts vulture_whitelist.py tests_vulture_whitelist.py`
 
-Код возврата: 0. Время: 0.662 с.
+Код возврата: 0. Время: 0.942 с.
 
 ````text
 All done! ✨ 🍰 ✨
@@ -19,7 +19,7 @@ All done! ✨ 🍰 ✨
 
 Команда: `flake8 src --extend-ignore=CCR001`
 
-Код возврата: 0. Время: 0.318 с.
+Код возврата: 0. Время: 0.339 с.
 
 ````text
 
@@ -29,7 +29,7 @@ All done! ✨ 🍰 ✨
 
 Команда: `flake8 src --select=CCR001 --max-cognitive-complexity=7`
 
-Код возврата: 0. Время: 0.436 с.
+Код возврата: 0. Время: 0.307 с.
 
 ````text
 
@@ -39,7 +39,7 @@ All done! ✨ 🍰 ✨
 
 Команда: `pyrefly check`
 
-Код возврата: 0. Время: 0.320 с.
+Код возврата: 0. Время: 0.257 с.
 
 ````text
  INFO Checking project configured at `/private/tmp/qa_hw6_solution/pyrefly.toml`
@@ -50,7 +50,7 @@ All done! ✨ 🍰 ✨
 
 Команда: `vulture src vulture_whitelist.py`
 
-Код возврата: 0. Время: 0.075 с.
+Код возврата: 0. Время: 0.064 с.
 
 ````text
 
@@ -60,7 +60,7 @@ All done! ✨ 🍰 ✨
 
 Команда: `bandit -r src`
 
-Код возврата: 0. Время: 0.210 с.
+Код возврата: 0. Время: 0.171 с.
 
 ````text
 [main]	INFO	profile include tests: None
@@ -68,7 +68,7 @@ All done! ✨ 🍰 ✨
 [main]	INFO	cli include tests: None
 [main]	INFO	cli exclude tests: None
 [main]	INFO	running on Python 3.12.14
-Run started:2026-12-13 12:22:24.848811+00:00
+Run started:2026-12-13 12:29:57.919990+00:00
 
 Test results:
 	No issues identified.
@@ -96,12 +96,12 @@ Files skipped (0):
 
 Команда: `/private/tmp/qa_hw6_venv/bin/python -m pytest -q`
 
-Код возврата: 0. Время: 6.676 с.
+Код возврата: 0. Время: 6.606 с.
 
 ````text
-........................................................................ [ 58%]
-...................................................                      [100%]
-123 passed in 6.44s
+........................................................................ [ 55%]
+.........................................................                [100%]
+129 passed in 6.39s
 ````
 
 ## 08-vulture-tests
@@ -118,12 +118,12 @@ Files skipped (0):
 
 Команда: `/private/tmp/qa_hw6_venv/bin/python scripts/check_test_findings.py`
 
-Код возврата: 0. Время: 0.285 с.
+Код возврата: 0. Время: 0.289 с.
 
 ````text
 $ bandit -r tests -f json
 Raw Bandit exit_code=1
-B101: 180
+B101: 186
   assert выражает проверку результата pytest. Этот код находится только в tests и не выполняет проверки доступа приложения.
 B105: 33
   Литерал является фиктивным паролем тестового аккаунта. Он задаёт входные данные сценария и не является секретом внешней системы.

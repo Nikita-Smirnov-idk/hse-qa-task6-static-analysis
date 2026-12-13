@@ -584,7 +584,7 @@
 -
 -    def call_login(self, login: str, password: str) -> OperationResponse:
 -        assert self.server_auth_data is not None
-+            if answer and isinstance(answer, int):
++            if isinstance(answer, int):
 +                return self._session_response(login, answer)
 +        elif response.code in (
 +            OperationResponse.CONNECTION_ERROR,
@@ -652,7 +652,7 @@
 +        if self.server_auth_data is None:
 +            return OperationResponse.CONNECTION_ERROR_RESPONSE
 +        session = account.get_active_session()
-+        if not session:
++        if session is None:
 +            return OperationResponse(OperationResponse.NOT_LOGGED)
 +        response = self.server_auth_data.logout(account.get_login(), session)
 +        if response.code in (
@@ -955,7 +955,7 @@
 -        return float('nan')+        return float("nan")
 --- before/tests/ru/hse/client/TestServerClientSystem.py
 +++ after/tests/ru/hse/client/TestServerClientSystem.py
-@@ -1,99 +1,113 @@
+@@ -1,99 +1,114 @@
  import os
 +import shutil
 +import socket
@@ -1013,7 +1013,7 @@
 +            port = reservation.getsockname()[1]
          project_root = Path(__file__).resolve().parents[4]
          server_dir = project_root / "server"
--        jar_path = server_dir / "HomeTask04Java.jar"
+         jar_path = server_dir / "HomeTask04Java.jar"
 -
 -        process = Popen(
 -            ["java", "-jar", jar_path.name],
@@ -1048,8 +1048,8 @@
 +            log_path = Path(temporary) / "server.log"
 +            with log_path.open("w", encoding="utf-8") as output:
 +                process = Popen(
-+                    [executable, "-jar", "HomeTask04Java.jar", str(port)],
-+                    cwd=str(server_dir),
++                    [executable, "-jar", str(jar_path), str(port)],
++                    cwd=temporary,
 +                    stdin=PIPE,
 +                    stdout=output,
 +                    stderr=STDOUT,
@@ -1101,7 +1101,8 @@
 -        #assert
 +        # assert
          assert account is not None
-         assert account.active_session
+-        assert account.active_session
++        assert account.active_session is not None
  
          self.client.logout(account)
  
@@ -1120,7 +1121,8 @@
 -        #assert
 +        # assert
          assert account is not None
-         assert account.active_session
+-        assert account.active_session
++        assert account.active_session is not None
  
 -        self.client.logout(account)+        self.client.logout(account)
 --- before/tests/ru/hse/client/TestServerlessAccountManagerAuth.py
@@ -3425,7 +3427,7 @@
 +        ), "After not logged withdraw the balance was changed"
 --- before/tests/test_regressions.py
 +++ after/tests/test_regressions.py
-@@ -0,0 +1,268 @@
+@@ -0,0 +1,300 @@
 +import base64
 +from unittest import mock
 +
@@ -3490,6 +3492,38 @@
 +def test_empty_password_encoding_keeps_no_value_result():
 +    assert AccountManager.get_encoded_password() is None
 +    assert AccountManager.get_encoded_password("") is None
++
++
++@pytest.mark.parametrize("auth_method", ["register", "login"])
++@pytest.mark.parametrize(
++    "money_method,arguments",
++    [("deposit", (10.0,)), ("withdraw", (10.0,)), ("get_balance", ())],
++)
++def test_zero_session_supports_money_operations_and_logout(
++    auth_method, money_method, arguments
++):
++    auth = mock.create_autospec(IAuthorizationSource)
++    storage = mock.create_autospec(IAccountDataSource)
++    getattr(auth, auth_method).return_value = OperationResponse(
++        OperationResponse.SUCCEED, 0
++    )
++    auth.logout.return_value = OperationResponse.SUCCEED_RESPONSE
++    getattr(storage, money_method).return_value = OperationResponse(
++        OperationResponse.SUCCEED, 25.0
++    )
++    manager = AccountManager(auth, storage)
++
++    account = getattr(manager, auth_method)("user", "secret")
++
++    assert account is not None
++    assert account.active_session == 0
++    response = getattr(account, money_method)(*arguments)
++    assert response.code == OperationResponse.SUCCEED
++    assert response.body == 25.0
++    getattr(storage, money_method).assert_called_once_with("user", 0, *arguments)
++    assert manager.logout(account) is True
++    auth.logout.assert_called_once_with("user", 0)
++    assert manager.get_exceptions() == []
 +
 +
 +@pytest.mark.parametrize("method", ["register", "login"])

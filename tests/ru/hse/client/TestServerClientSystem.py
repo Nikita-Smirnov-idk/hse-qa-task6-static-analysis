@@ -40,13 +40,14 @@ class TestServerClientSystem:
             port = reservation.getsockname()[1]
         project_root = Path(__file__).resolve().parents[4]
         server_dir = project_root / "server"
+        jar_path = server_dir / "HomeTask04Java.jar"
         server_url = f"http://127.0.0.1:{port}"
         with TemporaryDirectory(prefix="task6-java-") as temporary:
             log_path = Path(temporary) / "server.log"
             with log_path.open("w", encoding="utf-8") as output:
                 process = Popen(
-                    [executable, "-jar", "HomeTask04Java.jar", str(port)],
-                    cwd=str(server_dir),
+                    [executable, "-jar", str(jar_path), str(port)],
+                    cwd=temporary,
                     stdin=PIPE,
                     stdout=output,
                     stderr=STDOUT,
@@ -92,7 +93,7 @@ class TestServerClientSystem:
 
         # assert
         assert account is not None
-        assert account.active_session
+        assert account.active_session is not None
 
         self.client.logout(account)
 
@@ -108,6 +109,6 @@ class TestServerClientSystem:
 
         # assert
         assert account is not None
-        assert account.active_session
+        assert account.active_session is not None
 
         self.client.logout(account)
